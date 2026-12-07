@@ -10,10 +10,21 @@ O site é um app **Next.js (Node.js)**. Todas as páginas são geradas de forma 
 | Branch | `main` |
 | Framework | Next.js |
 | Versão do Node | 22.x (mínimo 20.9) |
-| Comando de instalação | `npm ci` |
+| Comando de instalação | `npm install` (padrão da Hostinger) |
 | Comando de build | `npm run build` |
 | Comando de start | `npm start` |
 | Diretório de saída | `.next` |
+
+### Por que o build usa webpack
+
+O servidor de build da Hostinger tem uma GLIBC antiga (abaixo de 2.29). O compilador nativo do
+Next.js (SWC, que também move o Turbopack) exige GLIBC 2.30, então lá ele não carrega. Por isso:
+
+- `npm run build` roda `next build --webpack`: o Next baixa sozinho o SWC em WebAssembly e compila normalmente;
+- a configuração fica em `next.config.mjs` (JavaScript puro, não precisa ser compilada);
+- o Tailwind roda pelo PostCSS (`postcss.config.mjs`). Os binários do Tailwind pedem só GLIBC 2.14.
+
+Não volte para `next.config.ts` nem para `next build` com Turbopack, ou o deploy volta a falhar.
 
 O `next start` usa a porta definida pela Hostinger na variável `PORT`.
 Com o deploy automático do GitHub ligado, cada push na `main` gera um novo build.
