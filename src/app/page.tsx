@@ -1,69 +1,75 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { HomeHero } from "@/components/sections/home/Hero";
+import { AboutNarrative, Ecosystem, FinalCTA } from "@/components/sections/home/Sections";
+import { EventsGrid, PortfolioGrid, TypeMarquee } from "@/components/sections/shared";
+import { PartnerMarquee } from "@/components/ui/Partners";
+import { TestimonialCarousel } from "@/components/ui/Testimonials";
+import { Button, SectionHead } from "@/components/ui/primitives";
+import { PARTNERS_COMPANY } from "@/content/partners";
+
+export const metadata: Metadata = {
+  title: { absolute: "R2 Company · Um grupo. Três especialidades. Uma visão." },
+  description:
+    "A R2 Company conecta produção audiovisual, marketing esportivo e posicionamento de marca através de três empresas: R2 Weeding, R2 Sports e R2 Creative.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div data-brand="company" className="bg-bg text-fg">
+      <HomeHero />
+      <Ecosystem />
+
+      <div className="border-y border-line py-6 text-[clamp(2.4rem,6vw,5rem)] text-fg/90">
+        <TypeMarquee words={["Produção audiovisual", "Marketing esportivo", "Posicionamento de marca"]} outline speed={50} />
+      </div>
+
+      {/* 03 · A R2 EM MOVIMENTO */}
+      <section id="movimento" className="py-24 md:py-36" aria-labelledby="mov-title">
+        <div className="container-r2">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
+            <SectionHead index="03" eyebrow="A R2 em movimento" title={<span id="mov-title">Ideias em movimento. Experiências em cena.</span>}>
+              Os acontecimentos mais recentes do grupo: casamentos, eventos esportivos, campanhas e produções.
+            </SectionHead>
+            <Button href="/eventos" variant="outline">
+              Ver todos os eventos
+            </Button>
+          </div>
+          <EventsGrid limit={6} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 04 · PORTFÓLIO DO GRUPO */}
+      <section id="portfolio" className="bg-surface py-24 md:py-36" aria-labelledby="port-title">
+        <div className="container-r2">
+          <SectionHead index="04" eyebrow="Portfólio do grupo" title={<span id="port-title">Trabalhos selecionados.</span>} className="mb-14">
+            Uma seleção das três operações. Filtre por empresa e abra cada projeto para ver objetivo, conceito e imagens.
+          </SectionHead>
+          <PortfolioGrid />
         </div>
-      </main>
+      </section>
+
+      {/* 05 · MARCAS E PARCEIROS */}
+      <section className="py-24 md:py-32" aria-labelledby="parc-title">
+        <div className="container-r2">
+          <SectionHead index="05" eyebrow="Marcas e parceiros" title={<span id="parc-title">Conexões que constroem grandes projetos.</span>} className="mb-12" />
+          <PartnerMarquee partners={PARTNERS_COMPANY} label="Marcas parceiras da R2 Company (demonstrativas)" />
+        </div>
+      </section>
+
+      {/* 06 · SOBRE (narrativa de scroll) */}
+      <AboutNarrative />
+
+      {/* 07 · FEEDBACKS */}
+      <section className="py-24 md:py-36" aria-labelledby="fb-title">
+        <div className="container-r2">
+          <SectionHead index="07" eyebrow="Feedbacks" title={<span id="fb-title">Quem vive a experiência R2 tem histórias para contar.</span>} className="mb-16" />
+          <TestimonialCarousel />
+        </div>
+      </section>
+
+      {/* 08 · CTA FINAL */}
+      <FinalCTA />
     </div>
   );
 }
