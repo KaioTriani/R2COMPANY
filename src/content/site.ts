@@ -9,7 +9,7 @@ export type SubBrandId = Exclude<BrandId, "company">;
 
 export const SITE = {
   name: "R2 Company",
-  url: "https://www.r2company.com.br", // TODO: confirmar domínio oficial
+  url: "https://r2companyy.com.br",
   description:
     "A R2 Company reúne produção audiovisual, marketing esportivo e posicionamento de marca em um ecossistema criativo com três operações especializadas: R2 Weeding, R2 Sports e R2 Creative.",
   whatsapp: "5583991816116", // número publicado em r2creative.com.br
