@@ -106,7 +106,7 @@ export function PortfolioGrid({
   );
 
   const span = (i: number) => {
-    if (layout === "creative") return ["md:col-span-7 aspect-[4/3]", "md:col-span-5 aspect-[4/5] md:mt-24", "md:col-span-5 aspect-[4/5]", "md:col-span-7 aspect-[4/3] md:-mt-24"][i % 4];
+    if (layout === "creative") return "md:col-span-6 lg:col-span-4 aspect-[4/5]";
     if (layout === "sports") return ["md:col-span-8 aspect-[16/9]", "md:col-span-4 aspect-[3/4] md:aspect-auto", "md:col-span-4 aspect-[3/4]", "md:col-span-4 aspect-[3/4]", "md:col-span-4 aspect-[3/4]"][i % 5];
     return ["md:col-span-8 aspect-[16/10]", "md:col-span-4 aspect-[4/5]", "md:col-span-4 aspect-[4/5]", "md:col-span-4 aspect-[4/5]", "md:col-span-4 aspect-[4/5]", "md:col-span-6 aspect-[4/3]", "md:col-span-6 aspect-[4/3]"][i % 7];
   };

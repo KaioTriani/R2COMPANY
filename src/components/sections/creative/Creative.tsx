@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { useRef, useState, type MouseEvent } from "react";
+import { useRef, type MouseEvent } from "react";
 import { MEDIA } from "@/content/media";
 import { CREATIVE_PROCESS, CREATIVE_SERVICES } from "@/content/brands";
 import { PARTNERS_CREATIVE } from "@/content/partners";
@@ -149,19 +149,9 @@ export function CreativeManifesto() {
 }
 
 /* ------------------------------------------------------------------ */
-/* SERVIÇOS: índice com imagem que segue o cursor                      */
+/* SERVIÇOS: índice tipográfico                                        */
 /* ------------------------------------------------------------------ */
 export function CreativeServices() {
-  const [hover, setHover] = useState<number | null>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 25 });
-  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 25 });
-  const move = (e: MouseEvent) => {
-    const r = box.current?.getBoundingClientRect();
-    if (!r) return;
-    x.set(e.clientX - r.left);
-    y.set(e.clientY - r.top);
-  };
   return (
     <section id="servicos" className="py-28 md:py-40" aria-labelledby="c-serv">
       <div className="container-r2">
@@ -176,32 +166,17 @@ export function CreativeServices() {
             <DemoNote>Apresentação ilustrativa até confirmação do escopo</DemoNote>
           </div>
         </div>
-        <div ref={box} onMouseMove={move} onMouseLeave={() => setHover(null)} className="relative">
-          <ul>
-            {CREATIVE_SERVICES.map((s, k) => (
-              <li key={s.title} onMouseEnter={() => setHover(k)} className="group grid grid-cols-12 items-baseline gap-4 border-t border-line py-7 last:border-b md:py-9">
-                <span className="col-span-2 font-display text-sm text-muted md:col-span-1">{String(k + 1).padStart(2, "0")}</span>
-                <h3 className="col-span-10 font-display text-[clamp(1.5rem,3.4vw,3rem)] font-semibold uppercase leading-none tracking-tight transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-accent md:col-span-6">
-                  {s.title}
-                </h3>
-                <p className="col-span-10 col-start-3 text-muted md:col-span-5 md:col-start-8">{s.text}</p>
-              </li>
-            ))}
-          </ul>
-          <motion.div
-            aria-hidden
-            style={{ x, y, translateX: "-50%", translateY: "-50%" }}
-            animate={{ opacity: hover === null ? 0 : 1, scale: hover === null ? 0.6 : 1 }}
-            transition={{ duration: 0.35 }}
-            className="pointer-events-none absolute left-0 top-0 hidden aspect-[4/5] w-60 overflow-hidden md:block"
-          >
-            {CREATIVE_SERVICES.map((s, k) => (
-              <div key={s.title} className="absolute inset-0 transition-opacity duration-300" style={{ opacity: hover === k ? 1 : 0 }}>
-                <Img src={s.image.src} alt="" fill sizes="240px" />
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        <ul>
+          {CREATIVE_SERVICES.map((s, k) => (
+            <li key={s.title} className="group grid grid-cols-12 items-baseline gap-4 border-t border-line py-7 transition-colors duration-500 last:border-b hover:bg-[#185CFF]/[0.04] md:py-9">
+              <span className="col-span-2 font-display text-sm text-muted transition-colors duration-500 group-hover:text-accent md:col-span-1">{String(k + 1).padStart(2, "0")}</span>
+              <h3 className="col-span-10 font-display text-[clamp(1.5rem,3.4vw,3rem)] font-semibold uppercase leading-none tracking-tight transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-accent md:col-span-6">
+                {s.title}
+              </h3>
+              <p className="col-span-10 col-start-3 text-[#0A1230]/75 md:col-span-5 md:col-start-8">{s.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
