@@ -12,9 +12,16 @@ import { Button, Img, useLoaded } from "@/components/ui/primitives";
 
 /** Sequências de imagem de cada operação (composição audiovisual do hero). */
 const REELS: Record<SubBrandId, { src: string; alt: string }[]> = {
-  weeding: [MEDIA.wedding.kiss, MEDIA.wedding.vineyard, MEDIA.wedding.beach],
-  sports: [MEDIA.sports.nightMatch, MEDIA.sports.dunk, MEDIA.sports.nightRun],
-  creative: [MEDIA.production.soundstage, MEDIA.studio.photoSet, MEDIA.production.cinemaCam],
+  weeding: [MEDIA.r2.wedding, MEDIA.wedding.kiss, MEDIA.wedding.vineyard, MEDIA.wedding.beach],
+  sports: [MEDIA.r2.sports, MEDIA.sports.nightMatch, MEDIA.sports.dunk, MEDIA.sports.nightRun],
+  creative: [MEDIA.r2.creative, MEDIA.production.soundstage, MEDIA.studio.photoSet, MEDIA.production.cinemaCam],
+};
+
+/** Chamada de cada frente na primeira dobra (texto do cliente). */
+const PITCH: Record<SubBrandId, string> = {
+  weeding: "Está precisando de fotografia ou storymaker pro casamento?",
+  sports: "A casa do marketing esportivo.",
+  creative: "Sua empresa precisa de posicionamento de marca.",
 };
 
 function useTimecode(active: boolean) {
@@ -107,33 +114,33 @@ export function HomeHero() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: 0.5 }} className="mb-8 flex items-center gap-4">
           <Logo brand="company" variant="stack" className="h-14 md:h-16" color="#FFFFFF" />
           <span className="h-10 w-px bg-white/25" />
-          <p className="max-w-[18rem] text-sm leading-snug text-white/70">Grupo criativo com três empresas especializadas.</p>
+          <p className="max-w-[18rem] text-sm leading-snug text-white/70">Uma produtora especializada em 3 operações diferentes.</p>
         </motion.div>
 
         {loaded && (
-          <h1 id="hero-title" className="font-display text-[clamp(2.05rem,8.4vw,9.2rem)] font-bold uppercase leading-[0.86] tracking-[-0.035em]">
-            <MaskText text="Um grupo." animateOnMount delay={0.55} className="block" />
-            <MaskText text="Três especialidades." animateOnMount delay={0.7} className="block text-[#185CFF]" />
-            <MaskText text="Uma visão." animateOnMount delay={0.85} className="block" />
+          <h1 id="hero-title" className="font-display text-[clamp(1.9rem,6.6vw,7.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.035em]">
+            <MaskText text="Uma nova companhia." animateOnMount delay={0.55} className="block" />
+            <MaskText text="Diferentes mercados." animateOnMount delay={0.7} className="block text-[#185CFF]" />
+            <MaskText text="Uma só identidade." animateOnMount delay={0.85} className="block" />
           </h1>
         )}
         {!loaded && (
-          <h1 className="invisible font-display text-[clamp(2.05rem,8.4vw,9.2rem)] font-bold uppercase leading-[0.86]">
-            Um grupo. Três especialidades. Uma visão.
+          <h1 className="invisible font-display text-[clamp(1.9rem,6.6vw,7.4rem)] font-bold uppercase leading-[0.86]">
+            Uma nova companhia. Diferentes mercados. Uma só identidade.
           </h1>
         )}
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
           <motion.div className="lg:col-span-5" initial={{ opacity: 0, y: 24 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: 1.15 }}>
             <p className="text-[1.08rem] leading-relaxed text-white/75 md:text-lg">
-              A R2 Company conecta produção audiovisual, marketing esportivo e posicionamento de marca através de três operações especializadas.
+              Conectamos marcas, pessoas e histórias por meio da criatividade, da comunicação e da produção de conteúdo. Atuamos em diferentes universos, transformando ideias em experiências e projetos em oportunidades.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button onClick={() => scrollToTarget("#ecossistema")} icon="↓">
-                Conheça nossas empresas
+                O que podemos fazer por você?
               </Button>
               <Button href="/contato" variant="outline">
-                Fale com a R2
+                Fale conosco
               </Button>
             </div>
           </motion.div>
@@ -157,7 +164,7 @@ export function HomeHero() {
                   className="group flex h-full flex-col gap-4 bg-[#04060D]/80 p-5 backdrop-blur-md transition-colors duration-500 hover:bg-[#04060D]/40"
                 >
                   <Logo brand={b} variant="h" className="h-6 self-start" color={ACCENT_ON_DARK[b]} />
-                  <span className="text-sm leading-snug text-white/70">{BRANDS[b].descriptor}</span>
+                  <span className="text-sm leading-snug text-white/70">{PITCH[b]}</span>
                   <span className="mt-auto flex items-center justify-between font-display text-[10px] uppercase tracking-[0.22em] text-white/50 transition group-hover:text-white">
                     Entrar <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">→</span>
                   </span>

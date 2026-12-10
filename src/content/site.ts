@@ -11,7 +11,7 @@ export const SITE = {
   name: "R2 Company",
   url: "https://r2companyy.com.br",
   description:
-    "A R2 Company reúne produção audiovisual, marketing esportivo e posicionamento de marca em um ecossistema criativo com três operações especializadas: R2 Weeding, R2 Sports e R2 Creative.",
+    "A R2 Company reúne produção audiovisual, marketing esportivo e posicionamento de marca em um ecossistema criativo com três operações especializadas: R2 Wedding, R2 Sports e R2 Creative.",
   whatsapp: "5583991816116", // número publicado em r2creative.com.br
   whatsappMessage: "Olá, R2! Vim pelo site e quero conversar sobre um projeto.",
   instagram: "https://www.instagram.com/r2.creativee/",
@@ -47,7 +47,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     short: "Company",
     href: "/",
     descriptor: "Produtora e social media",
-    tagline: "Um grupo. Três especialidades. Uma visão.",
+    tagline: "Uma nova companhia. Diferentes mercados. Uma só identidade.",
     summary: "O grupo que conecta produção audiovisual, marketing esportivo e posicionamento de marca.",
     colors: { primary: "#185CFF", secondary: "#3154BA", tertiary: "#FFFFFF" },
     theme: { bg: "#04060D", surface: "#0A0F1F", fg: "#FFFFFF", muted: "rgba(255,255,255,.58)", accent: "#185CFF", accent2: "#3154BA", line: "rgba(255,255,255,.1)" },
@@ -56,15 +56,15 @@ export const BRANDS: Record<BrandId, Brand> = {
   },
   weeding: {
     id: "weeding",
-    name: "R2 Weeding",
-    short: "Weeding",
-    href: "/weeding",
+    name: "R2 Wedding",
+    short: "Wedding",
+    href: "/wedding",
     descriptor: "Fotografia e storymaker para casamentos",
     tagline: "Histórias que merecem ser eternizadas.",
     summary: "Fotografia e storymaker para casamentos, com olhar editorial e sensibilidade de cinema.",
     colors: { primary: "#C99A5B", secondary: "#08225F", tertiary: "#FFFFFF" },
     theme: { bg: "#061A4A", surface: "#08225F", fg: "#FBF7F1", muted: "rgba(251,247,241,.62)", accent: "#C99A5B", accent2: "#E3C08F", line: "rgba(201,154,91,.22)" },
-    logo: { stack: "/brand/weeding-stack-mono.svg", horizontal: "/brand/weeding-h-mono.svg", ratioStack: 202.8 / 196.68, ratioH: 574.68 / 113.88 },
+    logo: { stack: "/brand/wedding-stack-mono.svg", horizontal: "/brand/wedding-h-mono.svg", ratioStack: 202.8 / 196.68, ratioH: 574.68 / 113.88 },
     cover: "photo-1583939003579-730e3918a45a",
   },
   sports: {
@@ -99,7 +99,7 @@ export const SUB_BRANDS: SubBrandId[] = ["weeding", "sports", "creative"];
 
 export function brandFromPath(pathname: string | null): BrandId {
   if (!pathname) return "company";
-  if (pathname.startsWith("/weeding")) return "weeding";
+  if (pathname.startsWith("/wedding")) return "weeding";
   if (pathname.startsWith("/sports")) return "sports";
   if (pathname.startsWith("/creative")) return "creative";
   return "company";
@@ -107,11 +107,11 @@ export function brandFromPath(pathname: string | null): BrandId {
 
 export const NAV = [
   { label: "Início", href: "/" },
-  { label: "A Company", href: "/company" },
-  { label: "Weeding", href: "/weeding" },
+  { label: "Company", href: "/company" },
+  { label: "Wedding", href: "/wedding" },
   { label: "Sports", href: "/sports" },
   { label: "Creative", href: "/creative" },
-  { label: "Eventos", href: "/eventos" },
+  { label: "Portfólio", href: "/portfolio" },
   { label: "Contato", href: "/contato" },
 ];
 

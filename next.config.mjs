@@ -10,6 +10,13 @@ const nextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
   },
+  // a marca passou a se escrever WEDDING: o endereço antigo continua funcionando
+  async redirects() {
+    return [
+      { source: "/weeding", destination: "/wedding", permanent: true },
+      { source: "/weeding/:path*", destination: "/wedding/:path*", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

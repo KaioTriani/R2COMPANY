@@ -8,9 +8,9 @@ import { Button, SectionHead } from "@/components/ui/primitives";
 import { PARTNERS_COMPANY } from "@/content/partners";
 
 export const metadata: Metadata = {
-  title: { absolute: "R2 Company · Um grupo. Três especialidades. Uma visão." },
+  title: { absolute: "R2 Company · Uma nova companhia. Diferentes mercados. Uma só identidade." },
   description:
-    "A R2 Company conecta produção audiovisual, marketing esportivo e posicionamento de marca através de três empresas: R2 Weeding, R2 Sports e R2 Creative.",
+    "A R2 Company conecta produção audiovisual, marketing esportivo e posicionamento de marca através de três empresas: R2 Wedding, R2 Sports e R2 Creative.",
   alternates: { canonical: "/" },
 };
 
@@ -20,8 +20,13 @@ export default function Home() {
       <HomeHero />
       <Ecosystem />
 
-      <div className="border-y border-line py-6 text-[clamp(2.4rem,6vw,5rem)] text-fg/90">
-        <TypeMarquee words={["Produção audiovisual", "Marketing esportivo", "Posicionamento de marca"]} outline speed={50} />
+      {/* faixa de serviços no degradê azul da R2 Company (#185CFF → #3154BA) */}
+      <div className="bg-[linear-gradient(90deg,#3154BA_0%,#185CFF_50%,#3154BA_100%)] py-6 text-[clamp(2rem,5vw,4.2rem)] text-white">
+        <TypeMarquee
+          words={["Audiovisual", "Casamentos", "Marketing esportivo", "Posicionamento de marca", "Fotografia", "Storymaker", "Assessoria de comunicação", "R2 Company"]}
+          speed={70}
+          starClassName="text-white/60"
+        />
       </div>
 
       {/* 03 · A R2 EM MOVIMENTO */}

@@ -2,7 +2,7 @@
  * Biblioteca de mídia demonstrativa.
  * Fotos livres do Unsplash usadas como placeholder até a entrega do material oficial.
  * Para trocar por arquivos do cliente: coloque o arquivo em /public/media/... e
- * use o caminho local (ex.: "/media/weeding/casal-01.webp") no lugar do id.
+ * use o caminho local (ex.: "/media/wedding/casal-01.webp") no lugar do id.
  */
 
 export type MediaItem = { src: string; alt: string };
@@ -10,6 +10,12 @@ export type MediaItem = { src: string; alt: string };
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
 export const MEDIA = {
+  /** Fotos oficiais enviadas pela R2 (dezembro de 2026). */
+  r2: {
+    wedding: { src: "/media/r2/wedding-beijo.webp", alt: "Noivos se beijando sob uma chuva de bolhas de sabão, em preto e branco" },
+    sports: { src: "/media/r2/sports-comemoracao.webp", alt: "Jogador ajoelhado no gramado comemorando um gol" },
+    creative: { src: "/media/r2/creative-fotografo.webp", alt: "Fotógrafo da R2 segurando a câmera em estúdio com luz azul" },
+  },
   wedding: {
     ring: { src: u("1606800052052-a08af7148866"), alt: "Aliança dourada sobre tecido branco" },
     ceremonyOutdoor: { src: u("1773688200390-18be773e0898"), alt: "Cerimônia de casamento ao ar livre com convidados" },

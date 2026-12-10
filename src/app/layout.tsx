@@ -17,17 +17,17 @@ const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-serif-acc
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "R2 Company · Um grupo. Três especialidades. Uma visão.",
+    default: "R2 Company · Uma nova companhia. Diferentes mercados. Uma só identidade.",
     template: "%s · R2 Company",
   },
   description: SITE.description,
   applicationName: "R2 Company",
-  keywords: ["R2 Company", "R2 Weeding", "R2 Sports", "R2 Creative", "produção audiovisual", "marketing esportivo", "posicionamento de marca", "fotografia de casamento", "Paraíba"],
+  keywords: ["R2 Company", "R2 Wedding", "R2 Sports", "R2 Creative", "produção audiovisual", "marketing esportivo", "posicionamento de marca", "fotografia de casamento", "Paraíba"],
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "R2 Company",
-    title: "R2 Company · Um grupo. Três especialidades. Uma visão.",
+    title: "R2 Company · Uma nova companhia. Diferentes mercados. Uma só identidade.",
     description: SITE.description,
     images: [{ url: "https://images.unsplash.com/photo-1612544409025-e1f6a56c1152?auto=format&fit=crop&w=1200&h=630&q=75", width: 1200, height: 630, alt: "Set de produção audiovisual" }],
   },
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const brandBoot = `(function(){try{var p=location.pathname;var b=p.indexOf('/weeding')===0?'weeding':p.indexOf('/sports')===0?'sports':p.indexOf('/creative')===0?'creative':'company';document.documentElement.dataset.brand=b;if(sessionStorage.getItem('r2-preloaded'))document.documentElement.dataset.loaded='1';}catch(e){}})();`;
+const brandBoot = `(function(){try{var p=location.pathname;var b=p.indexOf('/wedding')===0?'weeding':p.indexOf('/sports')===0?'sports':p.indexOf('/creative')===0?'creative':'company';document.documentElement.dataset.brand=b;if(sessionStorage.getItem('r2-preloaded'))document.documentElement.dataset.loaded='1';}catch(e){}})();`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -54,7 +54,7 @@ const orgJsonLd = {
   sameAs: [SITE.instagram],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: `+${SITE.whatsapp}`, availableLanguage: ["Portuguese"] }],
   subOrganization: [
-    { "@type": "Organization", name: "R2 Weeding", url: `${SITE.url}/weeding`, description: "Fotografia e storymaker para casamentos" },
+    { "@type": "Organization", name: "R2 Wedding", url: `${SITE.url}/wedding`, description: "Fotografia e storymaker para casamentos" },
     { "@type": "Organization", name: "R2 Sports", url: `${SITE.url}/sports`, description: "Marketing esportivo" },
     { "@type": "Organization", name: "R2 Creative", url: `${SITE.url}/creative`, description: "Posicionamento de marca" },
   ],

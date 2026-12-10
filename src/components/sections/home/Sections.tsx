@@ -17,19 +17,19 @@ const ECO: Record<SubBrandId, { headline: string; text: string; image: { src: st
     index: "01",
     headline: "Histórias que merecem ser eternizadas.",
     text: "Fotografia e storymaker para casamentos. Um olhar editorial para o dia mais importante, do making of à última dança.",
-    image: MEDIA.wedding.kiss,
+    image: MEDIA.r2.wedding,
   },
   sports: {
     index: "02",
     headline: "Marcas que vivem o esporte.",
     text: "Marketing esportivo, produção e ativações que colocam marcas dentro do jogo, ao lado de atletas, clubes e torcidas.",
-    image: MEDIA.sports.nightMatch,
+    image: MEDIA.r2.sports,
   },
   creative: {
     index: "03",
     headline: "Marcas não nascem referências. Elas são construídas.",
     text: "Posicionamento de marca: estratégia, identidade e comunicação para empresas que querem ser reconhecidas e valorizadas.",
-    image: MEDIA.studio.photoSet,
+    image: MEDIA.r2.creative,
   },
 };
 
@@ -46,13 +46,13 @@ export function Ecosystem() {
               Conheça o ecossistema R2
             </p>
             <h2 id="eco-title" className="font-display text-[clamp(2.2rem,5.6vw,5.2rem)] font-semibold uppercase leading-[0.92] tracking-[-0.02em]">
-              <MaskText text="Três empresas." className="block" />
-              <MaskText text="Um mesmo padrão." className="block text-white/35" delay={0.1} />
+              <MaskText text="Três operações." className="block" />
+              <MaskText text="Uma só visão." className="block text-white/35" delay={0.1} />
             </h2>
           </div>
           <Reveal className="md:col-span-5" delay={0.15}>
             <p className="text-lg leading-relaxed text-white/65">
-              Cada operação tem equipe, linguagem e portfólio próprios. Todas compartilham a mesma régua de produção, estratégia e cuidado com a imagem.
+              Cada operação tem como missão e visão entregar, de forma assertiva, o que você deseja. Sem letras miúdas! Práticos e objetivos.
             </p>
           </Reveal>
         </div>
@@ -94,7 +94,7 @@ export function Ecosystem() {
                       </div>
                     </div>
                     <span
-                      className="mt-6 inline-flex items-center gap-3 rounded-full px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition-transform duration-500 group-hover:translate-x-1"
+                      className="mt-6 inline-flex items-center gap-3 whitespace-nowrap rounded-full px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition-transform duration-500 group-hover:translate-x-1"
                       style={{ background: ACCENT_ON_DARK[b], color: b === "creative" ? "#fff" : "#05070C" }}
                     >
                       Conhecer a {BRANDS[b].short} →
@@ -128,8 +128,8 @@ function Node({ brand, progress, from, to, pos }: { brand: SubBrandId; progress:
 
 const STEPS = [
   { k: "Visão", t: "Mais do que empresas. Um ecossistema criativo.", d: "A R2 Company nasce da união de especialidades que compartilham uma mesma visão: transformar ideias em experiências e marcas em referências." },
-  { k: "Operações", t: "Três especialistas, cada um no seu território.", d: "R2 Weeding no audiovisual de casamentos. R2 Sports no marketing esportivo. R2 Creative no posicionamento de marca." },
-  { k: "Conexão", t: "Quando os projetos pedem, as operações se somam.", d: "Uma campanha esportiva pode nascer de uma estratégia da Creative. Um evento pode ganhar a sensibilidade audiovisual da Weeding. Criatividade, produção e estratégia em projetos que geram conexões reais." },
+  { k: "Operações", t: "Três especialistas, cada um no seu território.", d: "R2 Wedding no audiovisual de casamentos. R2 Sports no marketing esportivo. R2 Creative no posicionamento de marca." },
+  { k: "Conexão", t: "Quando os projetos pedem, as operações se somam.", d: "Uma campanha esportiva pode nascer de uma estratégia da Creative. Um evento pode ganhar a sensibilidade audiovisual da Wedding. Criatividade, produção e estratégia em projetos que geram conexões reais." },
 ];
 
 export function AboutNarrative() {

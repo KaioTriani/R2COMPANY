@@ -19,7 +19,7 @@ export function Footer() {
               <Logo brand="company" variant="h" className="h-9 md:h-10" color={brand === "creative" ? "#185CFF" : LOGO_COLOR.company} />
             </TLink>
             <p className="mt-8 max-w-md leading-relaxed text-muted">
-              A R2 Company é um grupo criativo com três operações especializadas: R2 Weeding, R2 Sports e R2 Creative. Produção audiovisual,
+              A R2 Company é um grupo criativo com três operações especializadas: R2 Wedding, R2 Sports e R2 Creative. Produção audiovisual,
               marketing esportivo e posicionamento de marca no mesmo ecossistema.
             </p>
             {brand !== "company" && (

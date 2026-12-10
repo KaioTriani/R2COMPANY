@@ -8,6 +8,8 @@ type Mode = "default" | "link" | "image" | "play" | "drag" | "text";
 
 /**
  * Cursor personalizado (apenas desktop com mouse).
+ * A seta nativa do sistema continua visível, então o ponteiro responde sem atraso;
+ * o círculo e o rótulo só aparecem sobre links, imagens e vídeos.
  * Estados controlados por data-cursor="link|image|play|drag|view" nos elementos.
  * Links e botões viram "link" automaticamente.
  */
@@ -19,12 +21,11 @@ export function Cursor() {
   const [hidden, setHidden] = useState(true);
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 520, damping: 42, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 520, damping: 42, mass: 0.6 });
+  const sx = useSpring(x, { stiffness: 1400, damping: 60, mass: 0.25 });
+  const sy = useSpring(y, { stiffness: 1400, damping: 60, mass: 0.25 });
 
   useEffect(() => {
     if (!enabled) return;
-    document.documentElement.classList.add("has-cursor");
 
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
@@ -51,7 +52,6 @@ export function Cursor() {
     window.addEventListener("pointerdown", d);
     window.addEventListener("pointerup", u);
     return () => {
-      document.documentElement.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", leave);
       window.removeEventListener("pointerdown", d);
@@ -61,7 +61,7 @@ export function Cursor() {
 
   if (!enabled) return null;
 
-  const size = mode === "default" ? 14 : mode === "link" ? 56 : mode === "text" ? 4 : 96;
+  const size = mode === "default" || mode === "text" ? 0 : mode === "link" ? 56 : 96;
   const filled = mode === "image" || mode === "play" || mode === "drag";
 
   return (
@@ -72,14 +72,14 @@ export function Cursor() {
         style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
         animate={{
           width: size,
-          height: mode === "text" ? 28 : size,
-          opacity: hidden ? 0 : 1,
+          height: size,
+          opacity: hidden || mode === "default" || mode === "text" ? 0 : 1,
           scale: down ? 0.85 : 1,
           backgroundColor: filled ? "var(--accent)" : mode === "link" ? "rgba(0,0,0,0)" : "var(--accent)",
           borderWidth: mode === "link" ? 1.5 : 0,
           borderRadius: mode === "text" ? 2 : 999,
         }}
-        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+        transition={{ type: "spring", stiffness: 500, damping: 34 }}
       >
         <div className="absolute inset-0 rounded-full border-[var(--accent)]" style={{ borderWidth: mode === "link" ? 1.5 : 0, borderStyle: "solid" }} />
         {filled && (
@@ -95,11 +95,6 @@ export function Cursor() {
           </span>
         )}
       </motion.div>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[121] h-1 w-1 rounded-full bg-[var(--fg)] mix-blend-difference"
-        style={{ x, y, translateX: "-50%", translateY: "-50%", opacity: hidden || filled ? 0 : 1 }}
-      />
     </>
   );
 }

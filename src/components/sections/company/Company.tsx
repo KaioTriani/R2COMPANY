@@ -44,8 +44,8 @@ export function CompanyHero() {
 const HISTORY = [
   { k: "Origem", t: "Começamos pela imagem.", d: "A R2 nasce no audiovisual e no social media: produzir, registrar e contar histórias com qualidade de cinema." },
   { k: "Especialização", t: "Cada público pede um olhar.", d: "Casamentos, esporte e marcas exigem linguagens diferentes. Em vez de fazer tudo do mesmo jeito, criamos operações especializadas." },
-  { k: "Ecossistema", t: "Três empresas, um padrão.", d: "R2 Weeding, R2 Sports e R2 Creative operam com autonomia e compartilham estrutura, método e régua de qualidade." },
-  { k: "Próximo capítulo", t: "Conexões que geram resultado.", d: "Projetos que cruzam as operações: estratégia da Creative, energia da Sports e sensibilidade audiovisual da Weeding." },
+  { k: "Ecossistema", t: "Três empresas, um padrão.", d: "R2 Wedding, R2 Sports e R2 Creative operam com autonomia e compartilham estrutura, método e régua de qualidade." },
+  { k: "Próximo capítulo", t: "Conexões que geram resultado.", d: "Projetos que cruzam as operações: estratégia da Creative, energia da Sports e sensibilidade audiovisual da Wedding." },
 ];
 
 export function CompanyHistory() {

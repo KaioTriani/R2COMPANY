@@ -4,7 +4,7 @@ import { ContactChannels, ContactHeading } from "./ContactBlocks";
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Central de contato da R2 Company. Fale com a R2 Weeding, a R2 Sports ou a R2 Creative por WhatsApp, Instagram, e-mail ou formulário.",
+  description: "Central de contato da R2 Company. Fale com a R2 Wedding, a R2 Sports ou a R2 Creative por WhatsApp, Instagram, e-mail ou formulário.",
   alternates: { canonical: "/contato" },
   openGraph: { title: "Contato · R2 Company", url: "/contato" },
 };

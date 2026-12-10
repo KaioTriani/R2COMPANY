@@ -132,7 +132,7 @@ export function Preloader() {
           </div>
 
           <div className="absolute bottom-8 left-0 right-0 container-r2 flex items-end justify-between font-display">
-            <span className="eyebrow text-white/50">Weeding · Sports · Creative</span>
+            <span className="eyebrow text-white/50">Wedding · Sports · Creative</span>
             <span className="text-[clamp(3rem,9vw,7rem)] leading-none tabular-nums tracking-tight">
               {String(pct).padStart(3, "0")}
               <span className="text-[#185CFF]">%</span>

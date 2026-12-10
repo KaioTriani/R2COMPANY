@@ -11,7 +11,7 @@ import { FilterTabs, Img } from "@/components/ui/primitives";
 
 const BRAND_FILTERS = [
   { id: "all", label: "Todos" },
-  { id: "weeding", label: "Weeding" },
+  { id: "weeding", label: "Wedding" },
   { id: "sports", label: "Sports" },
   { id: "creative", label: "Creative" },
 ] as const;
@@ -170,7 +170,19 @@ export function PortfolioGrid({
 /* ------------------------------------------------------------------ */
 /* Faixa tipográfica gigante em movimento                              */
 /* ------------------------------------------------------------------ */
-export function TypeMarquee({ words, className = "", outline = false, speed = 40 }: { words: string[]; className?: string; outline?: boolean; speed?: number }) {
+export function TypeMarquee({
+  words,
+  className = "",
+  outline = false,
+  speed = 40,
+  starClassName = "text-accent",
+}: {
+  words: string[];
+  className?: string;
+  outline?: boolean;
+  speed?: number;
+  starClassName?: string;
+}) {
   const row = [...words, ...words];
   return (
     <div className={`overflow-hidden whitespace-nowrap ${className}`} aria-hidden>
@@ -180,7 +192,7 @@ export function TypeMarquee({ words, className = "", outline = false, speed = 40
             {row.map((w, i) => (
               <span key={i} className={`mx-6 font-display font-black uppercase tracking-tight ${outline && i % 2 ? "text-outline" : ""}`}>
                 {w}
-                <span className="mx-6 text-accent">✦</span>
+                <span className={`mx-6 ${starClassName}`}>✦</span>
               </span>
             ))}
           </span>

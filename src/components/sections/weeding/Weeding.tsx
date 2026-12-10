@@ -101,14 +101,14 @@ export function WeedingAbout() {
           </div>
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          <p className="eyebrow mb-8 text-accent">Sobre a R2 Weeding</p>
+          <p className="eyebrow mb-8 text-accent">Sobre a R2 Wedding</p>
           <h2 id="w-sobre" className="font-serif text-[clamp(2.2rem,4.8vw,4.4rem)] leading-[1.02]">
             <MaskText text="Não fotografamos casamentos." className="block" />
             <MaskText text="Contamos histórias de amor." className="block italic text-accent" delay={0.15} />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-10 text-lg leading-relaxed text-muted">
-              A R2 Weeding é a operação de fotografia e storymaker para casamentos da R2 Company. Trabalhamos com discrição durante o dia e com cuidado
+              A R2 Wedding é a operação de fotografia e storymaker para casamentos da R2 Company. Trabalhamos com discrição durante o dia e com cuidado
               artesanal depois dele: cada imagem é escolhida e tratada para que vocês revivam o que sentiram, não apenas o que viram.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-muted">
@@ -238,7 +238,7 @@ export function WeedingGallery() {
             ))}
           </AnimatePresence>
         </motion.div>
-        <p className="mt-6 text-center text-xs text-muted">Imagens ilustrativas. Serão substituídas pelo portfólio oficial da R2 Weeding.</p>
+        <p className="mt-6 text-center text-xs text-muted">Imagens ilustrativas. Serão substituídas pelo portfólio oficial da R2 Wedding.</p>
       </div>
       <Lightbox items={list} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
     </section>
@@ -328,7 +328,7 @@ export function WeedingContact() {
           </h2>
           <p className="mt-8 max-w-md text-lg text-muted">Conte a data, o lugar e o que vocês imaginam. A gente responde com uma proposta pensada para o casal.</p>
           <div className="mt-10">
-            <Button href={whatsappLink("Olá, R2 Weeding! Quero um orçamento para o nosso casamento.")} external variant="outline">
+            <Button href={whatsappLink("Olá, R2 Wedding! Quero um orçamento para o nosso casamento.")} external variant="outline">
               Chamar no WhatsApp
             </Button>
           </div>

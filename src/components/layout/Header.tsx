@@ -99,7 +99,7 @@ export function Header() {
               rel="noopener noreferrer"
               className="hidden whitespace-nowrap rounded-full bg-accent px-5 py-2.5 font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-on-accent transition hover:brightness-110 md:inline-flex"
             >
-              {isSub ? `Fale com a ${b.short}` : "Fale com a R2"}
+              {isSub ? `Fale com a ${b.short}` : "Fale conosco"}
             </a>
 
             <button
