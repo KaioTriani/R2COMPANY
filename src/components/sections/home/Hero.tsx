@@ -12,9 +12,9 @@ import { Button, Img, useLoaded } from "@/components/ui/primitives";
 
 /** Sequências de imagem de cada operação (composição audiovisual do hero). */
 const REELS: Record<SubBrandId, { src: string; alt: string }[]> = {
-  weeding: [MEDIA.r2.wedding, MEDIA.wedding.kiss, MEDIA.wedding.vineyard, MEDIA.wedding.beach],
-  sports: [MEDIA.r2.sports, MEDIA.sports.nightMatch, MEDIA.sports.dunk, MEDIA.sports.nightRun],
-  creative: [MEDIA.r2.creative, MEDIA.production.soundstage, MEDIA.studio.photoSet, MEDIA.production.cinemaCam],
+  weeding: [MEDIA.r2.wedding, MEDIA.r2.wedding2, MEDIA.wedding.kiss, MEDIA.wedding.vineyard, MEDIA.wedding.beach],
+  sports: [MEDIA.r2.sports, MEDIA.r2.sports2, MEDIA.sports.nightMatch, MEDIA.sports.dunk, MEDIA.sports.nightRun],
+  creative: [MEDIA.r2.creative, MEDIA.r2.creative2, MEDIA.production.soundstage, MEDIA.studio.photoSet, MEDIA.production.cinemaCam],
 };
 
 /** Chamada de cada frente na primeira dobra (texto do cliente). */

@@ -15,6 +15,9 @@ export const MEDIA = {
     wedding: { src: "/media/r2/wedding-beijo.webp", alt: "Noivos se beijando sob uma chuva de bolhas de sabão, em preto e branco" },
     sports: { src: "/media/r2/sports-comemoracao.webp", alt: "Jogador ajoelhado no gramado comemorando um gol" },
     creative: { src: "/media/r2/creative-fotografo.webp", alt: "Fotógrafo da R2 segurando a câmera em estúdio com luz azul" },
+    wedding2: { src: "/media/r2/wedding-barco.webp", alt: "Casal observando um saxofonista tocando em um barco no rio, em preto e branco" },
+    sports2: { src: "/media/r2/sports-dominio.webp", alt: "Jogador de camisa preta dominando a bola no peito durante a partida" },
+    creative2: { src: "/media/r2/creative-retrato.webp", alt: "Integrante da R2 sorrindo em estúdio com luz azul" },
   },
   wedding: {
     ring: { src: u("1606800052052-a08af7148866"), alt: "Aliança dourada sobre tecido branco" },
