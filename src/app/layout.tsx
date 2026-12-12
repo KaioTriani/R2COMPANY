@@ -49,7 +49,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: "R2 Company",
   url: SITE.url,
-  logo: `${SITE.url}/brand/company-stack.svg`,
+  logo: `${SITE.url}/brand/company-stack.png`,
   description: SITE.description,
   sameAs: [SITE.instagram],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: `+${SITE.whatsapp}`, availableLanguage: ["Portuguese"] }],

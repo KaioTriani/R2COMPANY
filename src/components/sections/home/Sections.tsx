@@ -87,7 +87,7 @@ export function Ecosystem() {
                     <Logo brand={b} variant="stack" className="mb-6 h-20 md:h-24" color={ACCENT_ON_DARK[b]} />
                     <div className={`grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-700 ${isActive ? "lg:grid-rows-[1fr] lg:opacity-100" : "lg:grid-rows-[0fr] lg:opacity-0"}`}>
                       <div className="overflow-hidden">
-                        <p className={`max-w-xl font-display text-[clamp(1.4rem,2.4vw,2.3rem)] font-semibold uppercase leading-[0.98] ${b === "weeding" ? "font-serif normal-case italic font-normal text-[clamp(1.7rem,2.8vw,2.7rem)]" : ""}`}>
+                        <p className="max-w-xl font-display text-[clamp(1.4rem,2.4vw,2.3rem)] font-semibold uppercase leading-[0.98]">
                           {e.headline}
                         </p>
                         <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-white/75">{e.text}</p>

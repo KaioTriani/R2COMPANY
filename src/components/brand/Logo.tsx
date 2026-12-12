@@ -46,10 +46,10 @@ export function R2Symbol({ className = "", color }: { className?: string; color?
       aria-hidden
       className={`inline-block shrink-0 ${className}`}
       style={{
-        aspectRatio: String(204.24 / 136),
+        aspectRatio: String(984 / 697),
         backgroundColor: color ?? "currentColor",
-        WebkitMaskImage: "url(/brand/symbol-mono.svg)",
-        maskImage: "url(/brand/symbol-mono.svg)",
+        WebkitMaskImage: "url(/brand/symbol.png)",
+        maskImage: "url(/brand/symbol.png)",
         WebkitMaskRepeat: "no-repeat",
         maskRepeat: "no-repeat",
         WebkitMaskSize: "contain",
