@@ -8,12 +8,12 @@ import { whatsappLink } from "@/content/site";
 import { Logo } from "@/components/brand/Logo";
 import { MaskText, Parallax, Reveal } from "@/components/motion/Reveal";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
-import { Button, DemoNote, FilterTabs, Img, useLoaded } from "@/components/ui/primitives";
+import { Button, FilterTabs, Img, useLoaded } from "@/components/ui/primitives";
 import { FilmPlayer, Lightbox } from "@/components/ui/overlays";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { PortfolioGrid } from "@/components/sections/shared";
 
-const HERO = [MEDIA.wedding.sunsetField, MEDIA.wedding.kiss, MEDIA.wedding.vineyard, MEDIA.wedding.beach];
+const HERO = [MEDIA.wedding.ceremonyOutdoor, MEDIA.wedding.vineyard, MEDIA.wedding.gazebo, MEDIA.wedding.graySuit];
 
 /* ------------------------------------------------------------------ */
 export function WeedingHero() {
@@ -96,7 +96,7 @@ export function WeedingAbout() {
           </Parallax>
           <div className="absolute -bottom-8 -right-4 hidden w-40 overflow-hidden rounded-full border-4 border-bg md:block lg:w-52">
             <div className="relative aspect-square">
-              <Img src={MEDIA.wedding.ring.src} alt={MEDIA.wedding.ring.alt} fill sizes="200px" />
+              <Img src={MEDIA.wedding.hands.src} alt={MEDIA.wedding.hands.alt} fill sizes="200px" />
             </div>
           </div>
         </div>
@@ -142,7 +142,6 @@ export function WeedingServices() {
               Como cuidamos <em className="text-accent">do seu dia</em>
             </h2>
           </div>
-          <DemoNote>Categorias demonstrativas, sujeitas à confirmação</DemoNote>
         </div>
         <div className="grid gap-12 md:grid-cols-12">
           <ul className="md:col-span-7">
@@ -193,7 +192,7 @@ export function WeedingServices() {
 }
 
 /* ------------------------------------------------------------------ */
-const CATS = ["Todos", "Cerimônia", "Ensaios", "Detalhes", "Making of", "Recepção"];
+const CATS = ["Todos", "Cerimônia", "Detalhes", "Pré-wedding"];
 
 export function WeedingGallery() {
   const [cat, setCat] = useState("Todos");
@@ -238,7 +237,6 @@ export function WeedingGallery() {
             ))}
           </AnimatePresence>
         </motion.div>
-        <p className="mt-6 text-center text-xs text-muted">Imagens ilustrativas. Serão substituídas pelo portfólio oficial da R2 Wedding.</p>
       </div>
       <Lightbox items={list} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
     </section>
