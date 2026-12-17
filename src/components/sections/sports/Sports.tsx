@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { MEDIA } from "@/content/media";
 import { SPORTS_FILMS, SPORTS_SERVICES, type Film } from "@/content/brands";
 import { PARTNERS_SPORTS } from "@/content/partners";
 import { Logo } from "@/components/brand/Logo";
@@ -13,7 +12,22 @@ import { FilmPlayer } from "@/components/ui/overlays";
 import { PartnerMarquee, PartnerMark } from "@/components/ui/Partners";
 import { PortfolioGrid, TypeMarquee } from "@/components/sections/shared";
 
-const CUTS = [MEDIA.sports.nightMatch, MEDIA.sports.dunk, MEDIA.sports.raceBlur, MEDIA.sports.fans, MEDIA.sports.nightRun, MEDIA.sports.playing, MEDIA.sports.ski, MEDIA.sports.aerial];
+/** Fundo da abertura: só as fotos oficiais da R2 Sports. */
+const CUTS = [
+  { src: "/media/sports-r2/sports-04.webp", alt: "Jogadora de rosa sorrindo e apontando para o céu" },
+  { src: "/media/sports-r2/sports-01.webp", alt: "Atleta de vermelho conduzindo a bola no gramado à noite" },
+  { src: "/media/sports-r2/sports-09.webp", alt: "Atacante saltando para cortar a bola no vôlei" },
+  { src: "/media/sports-r2/sports-03.webp", alt: "Goleira de azul batendo tiro de meta" },
+  { src: "/media/sports-r2/sports-12.webp", alt: "Atleta dando uma bicicleta no futevôlei na areia" },
+  { src: "/media/sports-r2/sports-08.webp", alt: "Jogadora sacando no vôlei com a torcida ao fundo" },
+  { src: "/media/sports-r2/sports-11.webp", alt: "Jogador de branco conduzindo a bola em campo de várzea" },
+  { src: "/media/sports-r2/sports-02.webp", alt: "Chuteiras rosa pisando na bola no gramado" },
+  { src: "/media/sports-r2/sports-10.webp", alt: "Jogadora atacando na rede durante partida de vôlei" },
+  { src: "/media/sports-r2/sports-05.webp", alt: "Jogadora de camisa azul-clara chutando a bola no campo" },
+  { src: "/media/sports-r2/sports-13.webp", alt: "Atleta segurando a bola na quadra de areia" },
+  { src: "/media/sports-r2/sports-07.webp", alt: "Jogador de vôlei tocando a bola na rede da quadra" },
+  { src: "/media/sports-r2/sports-06.webp", alt: "Detalhe do tênis e da meia de um atleta em quadra" },
+];
 
 /* ------------------------------------------------------------------ */
 /* HERO: cortes rápidos, flashes e tipografia em velocidade             */
@@ -75,7 +89,7 @@ export function SportsHero() {
           <div className="flex flex-wrap gap-3">
             <Button onClick={() => scrollToTarget("#portfolio")}>Explore nosso portfólio</Button>
             <Button variant="outline" icon="▶" onClick={() => setFilm(SPORTS_FILMS[0])}>
-              Ver reel
+              Ver vídeo
             </Button>
           </div>
         </motion.div>
@@ -178,7 +192,7 @@ export function SportsPortfolio() {
             <MaskText text="Lances que viraram história." />
           </h2>
         </div>
-        <PortfolioGrid brand="sports" layout="sports" categories={["Eventos esportivos", "Campanhas", "Fotografias", "Vídeos", "Bastidores", "Ativações"]} />
+        <PortfolioGrid brand="sports" layout="sports" categories={["Vídeos", "Futebol", "Vôlei", "Futevôlei"]} />
       </div>
     </section>
   );

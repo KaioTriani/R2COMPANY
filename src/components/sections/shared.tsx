@@ -115,7 +115,7 @@ export function PortfolioGrid({
     <div>
       <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
         <FilterTabs label={`Filtrar portfólio ${brand ?? "grupo"}`} options={filters} value={filter} onChange={setFilter} />
-        <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">Projetos demonstrativos</p>
+        {!list.every((p) => p.official) && <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">Projetos demonstrativos</p>}
       </div>
       <motion.ul layout className="grid grid-cols-1 gap-5 md:grid-cols-12">
         <AnimatePresence mode="popLayout">
@@ -129,7 +129,7 @@ export function PortfolioGrid({
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
               className={`group relative ${span(i)}`}
             >
-              <button onClick={() => setProject(p)} className="absolute inset-0 z-10" aria-label={`Ver projeto ${p.title}`} data-cursor={p.hasFilm ? "play" : "view"} data-cursor-label={p.hasFilm ? "Play" : "Ver"} />
+              <button onClick={() => (p.youtubeId ? setFilm({ id: p.id, title: p.title, subtitle: p.category, duration: "", frames: [p.cover], youtubeId: p.youtubeId }) : setProject(p))} className="absolute inset-0 z-10" aria-label={`Ver projeto ${p.title}`} data-cursor={p.hasFilm ? "play" : "view"} data-cursor-label={p.hasFilm ? "Play" : "Ver"} />
               <div className={`relative h-full w-full overflow-hidden bg-surface ${layout === "creative" ? "rounded-none" : "rounded-2xl"} ${layout === "sports" ? "[clip-path:polygon(0_0,100%_0,100%_calc(100%-28px),calc(100%-28px)_100%,0_100%)]" : ""}`}>
                 <Img
                   src={p.cover.src}
@@ -141,7 +141,7 @@ export function PortfolioGrid({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
                 {p.hasFilm && (
                   <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur">
-                    <span className="h-1.5 w-1.5 rounded-full bg-red-500" style={{ animation: "blink 1.2s steps(1) infinite" }} /> Filme
+                    <span className="h-1.5 w-1.5 rounded-full bg-red-500" style={{ animation: "blink 1.2s steps(1) infinite" }} /> {p.youtubeId ? "Vídeo" : "Filme"}
                   </span>
                 )}
                 <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white">

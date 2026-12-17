@@ -222,7 +222,7 @@ export function FilmPlayer({ film, onClose }: { film: Film | null; onClose: () =
   }
 
   useEffect(() => {
-    if (!open || !playing || film?.videoSrc) return;
+    if (!open || !playing || film?.videoSrc || film?.youtubeId) return;
     let raf = 0;
     last.current = performance.now();
     const loop = (now: number) => {
@@ -233,7 +233,7 @@ export function FilmPlayer({ film, onClose }: { film: Film | null; onClose: () =
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [open, playing, total, film?.videoSrc]);
+  }, [open, playing, total, film?.videoSrc, film?.youtubeId]);
 
   useEffect(() => {
     if (!open) return;
@@ -265,7 +265,15 @@ export function FilmPlayer({ film, onClose }: { film: Film | null; onClose: () =
             <CloseBtn onClose={onClose} />
           </div>
           <div className="relative aspect-video w-full max-w-6xl overflow-hidden rounded-xl bg-black">
-            {film.videoSrc ? (
+            {film.youtubeId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0`}
+                title={film.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="h-full w-full"
+              />
+            ) : film.videoSrc ? (
               <video src={film.videoSrc} controls autoPlay playsInline className="h-full w-full" />
             ) : (
               <>
@@ -360,7 +368,8 @@ export function ProjectModal({
             <CloseBtn onClose={onClose} className="absolute right-4 top-4 md:right-6 md:top-6" />
             <div className="absolute bottom-0 left-0 right-0 container-r2 pb-8">
               <p className="eyebrow mb-4 text-accent">
-                {b.name} · {project.category} · {project.year}
+                {b.name} · {project.category}
+                {project.year ? ` · ${project.year}` : ""}
               </p>
               <h2 className="font-display text-[clamp(2.4rem,7vw,6rem)] font-semibold uppercase leading-[0.9] tracking-[-0.02em]">{project.title}</h2>
             </div>
@@ -381,7 +390,7 @@ export function ProjectModal({
                   <dd className="text-base">{project.category}</dd>
                 </div>
               </dl>
-              <DemoNote className="mt-8">Projeto demonstrativo</DemoNote>
+              {!project.official && <DemoNote className="mt-8">Projeto demonstrativo</DemoNote>}
             </aside>
             <div className="space-y-10 md:col-span-8">
               {[
@@ -399,7 +408,7 @@ export function ProjectModal({
                   variant="outline"
                   icon="▶"
                   onClick={() =>
-                    onFilm({ id: project.id, title: project.title, subtitle: `${project.category} · prévia`, duration: "", frames: project.images })
+                    onFilm({ id: project.id, title: project.title, subtitle: project.youtubeId ? project.category : `${project.category} · prévia`, duration: "", frames: project.images, youtubeId: project.youtubeId })
                   }
                 >
                   Assistir ao filme

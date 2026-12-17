@@ -44,7 +44,7 @@ export const WEEDING_GALLERY: (MediaItem & { category: string; ratio: "portrait"
 ];
 
 /** Filmes demonstrativos. Preencha `videoSrc` (mp4 otimizado) para usar o vídeo real. */
-export type Film = { id: string; title: string; subtitle: string; duration: string; frames: MediaItem[]; videoSrc?: string };
+export type Film = { id: string; title: string; subtitle: string; duration: string; frames: MediaItem[]; videoSrc?: string; youtubeId?: string };
 
 export const WEEDING_FILMS: Film[] = [
   { id: "film-marina-joao", title: "Marina & João", subtitle: "Filme do casamento · campo", duration: "03:42", frames: [MEDIA.wedding.field, MEDIA.wedding.walkField, MEDIA.wedding.hands, MEDIA.wedding.sunsetField] },
@@ -63,7 +63,8 @@ export const SPORTS_SERVICES: Service[] = [
 ];
 
 export const SPORTS_FILMS: Film[] = [
-  { id: "sports-reel", title: "Reel R2 Sports", subtitle: "Montagem demonstrativa", duration: "01:00", frames: [MEDIA.sports.nightMatch, MEDIA.sports.dunk, MEDIA.sports.nightRun, MEDIA.sports.fans, MEDIA.sports.raceBlur] },
+  { id: "yt-sub17", title: "Bastidores Sub-17", subtitle: "Confiança vs VF4 · futebol", duration: "", youtubeId: "0TeOosct9jA", frames: [{ src: "/media/sports-r2/video-sub17.webp", alt: "Bastidores Sub-17, Confiança vs VF4" }] },
+  { id: "yt-paulo-miranda", title: "DVD Paulo Miranda", subtitle: "Zagueiro · 2025", duration: "", youtubeId: "bj957J5eiWM", frames: [{ src: "/media/sports-r2/video-paulo-miranda.webp", alt: "DVD do zagueiro Paulo Miranda, 2025" }] },
 ];
 
 export const CREATIVE_SERVICES: Service[] = [

@@ -31,7 +31,7 @@ export function BrandCrossLinks({ current }: { current: SubBrandId }) {
               className="group relative flex h-56 items-end overflow-hidden rounded-2xl p-6 md:h-72 md:p-8"
             >
               <Img
-                src={`https://images.unsplash.com/${BRANDS[s].cover}`}
+                src={BRANDS[s].cover.startsWith("/") ? BRANDS[s].cover : `https://images.unsplash.com/${BRANDS[s].cover}`}
                 alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"

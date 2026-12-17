@@ -65,7 +65,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     colors: { primary: "#C99A5B", secondary: "#08225F", tertiary: "#FFFFFF" },
     theme: { bg: "#061A4A", surface: "#08225F", fg: "#FBF7F1", muted: "rgba(251,247,241,.62)", accent: "#C99A5B", accent2: "#E3C08F", line: "rgba(201,154,91,.22)" },
     logo: { stack: "/brand/wedding-stack.png", horizontal: "/brand/wedding-h.png", ratioStack: 898 / 870, ratioH: 1397 / 320 },
-    cover: "photo-1583939003579-730e3918a45a",
+    cover: "/media/wedding-r2/cerimonia-08.webp",
   },
   sports: {
     id: "sports",
@@ -78,7 +78,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     colors: { primary: "#185CFF", secondary: "#C1FF72", tertiary: "#FF6200" },
     theme: { bg: "#05070C", surface: "#0C1120", fg: "#FFFFFF", muted: "rgba(255,255,255,.6)", accent: "#C1FF72", accent2: "#FF6200", line: "rgba(193,255,114,.16)" },
     logo: { stack: "/brand/sports-stack.png", horizontal: "/brand/sports-h.png", ratioStack: 997 / 961, ratioH: 1304 / 320 },
-    cover: "photo-1762013315117-1c8005ad2b41",
+    cover: "/media/sports-r2/sports-04.webp",
   },
   creative: {
     id: "creative",
