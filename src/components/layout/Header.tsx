@@ -66,9 +66,9 @@ export function Header() {
             scrolled && !open ? "bg-[color-mix(in_srgb,var(--bg)_72%,transparent)] backdrop-blur-xl border-line" : "border-transparent"
           }`}
         >
-          <div className="container-r2 flex h-[72px] items-center gap-6 md:h-[84px]">
+          <div className="container-r2 flex h-[72px] items-center gap-3 md:h-[84px] md:gap-6">
             <TLink href={b.href} aria-label={`${b.name}, início`} className="flex items-center">
-              <Logo brand={brand} variant="h" className="h-[22px] md:h-[26px]" color={LOGO_COLOR[brand]} />
+              <Logo brand={brand} variant="h" className="h-[19px] sm:h-[22px] md:h-[26px]" color={LOGO_COLOR[brand]} />
             </TLink>
 
             {isSub && (
@@ -80,6 +80,15 @@ export function Header() {
               </TLink>
             )}
 
+            {isSub && (
+              <TLink
+                href="/"
+                aria-label="Voltar para o site da R2 Company"
+                className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-[color-mix(in_srgb,var(--bg)_60%,transparent)] px-2.5 py-1.5 font-display text-[9px] uppercase tracking-[0.16em] text-fg/80 backdrop-blur active:scale-95 lg:hidden"
+              >
+                <span aria-hidden>←</span> R2 Company
+              </TLink>
+            )}
             <span className="flex-1" aria-hidden />
             <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex">
               {(isSub ? SUBNAV.map((s) => ({ label: s.label, href: `${b.href}#${s.hash}` })) : mainNav).map((n) => {

@@ -83,6 +83,22 @@ export function SportsHero() {
       </motion.div>
       <motion.div aria-hidden initial={{ x: "120%" }} animate={loaded ? { x: "0%" } : {}} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.32 }} className="absolute right-0 top-[calc(16%+92px)] hidden h-3 w-[28%] bg-white sm:block md:top-[calc(16%+108px)] md:h-4" />
 
+      {/* parceiro oficial no celular */}
+      <motion.div
+        initial={{ x: "110%" }}
+        animate={loaded ? { x: "0%" } : {}}
+        transition={{ duration: 1, ease: [0.76, 0, 0.24, 1], delay: 0.4 }}
+        className="absolute right-0 top-[92px] z-10 flex w-[86%] items-center justify-end gap-3 rounded-l-full bg-[#FF6200] py-2.5 pl-6 pr-5 shadow-[0_20px_40px_-20px_rgba(255,98,0,.8)] sm:hidden"
+      >
+        <span className="font-display text-[9px] font-semibold uppercase leading-tight tracking-[0.24em] text-white">
+          Parceiro
+          <br />
+          oficial
+        </span>
+        <span aria-hidden className="h-7 w-px bg-white/50" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/partners/banlek.png" alt="Banlek" className="h-8 w-auto" />
+      </motion.div>
       <div className="container-r2 relative z-10 mt-auto pb-14 pt-32 md:pb-20">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={loaded ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.3 }} className="mb-8 flex items-center gap-4">
           <Logo brand="sports" variant="h" className="h-8 md:h-10" color="#FF6200" />
@@ -171,10 +187,11 @@ export function SportsServices() {
           </div>
           <DemoNote>Categorias demonstrativas, sujeitas à confirmação</DemoNote>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <p aria-hidden className="mb-4 font-display text-[10px] uppercase tracking-[0.25em] text-muted sm:hidden">Arraste para o lado →</p>
+        <ul className="swipe-row gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           {SPORTS_SERVICES.map((s, k) => (
-            <Reveal key={s.title} delay={(k % 4) * 0.07} className={k === 0 ? "lg:col-span-2 lg:row-span-2" : ""}>
-              <li className={`group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-bg p-6 ${k === 0 ? "min-h-[320px] lg:min-h-full" : "min-h-[240px]"}`}>
+            <Reveal key={s.title} delay={(k % 4) * 0.07} className={`swipe-item ${k === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}>
+              <li className={`group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-bg p-6 ${k === 0 ? "min-h-[340px] lg:min-h-full" : "min-h-[340px] sm:min-h-[240px]"}`}>
                 <div className="absolute inset-0 opacity-100 transition-opacity duration-700 group-hover:opacity-100 lg:opacity-0">
                   <Img src={s.image.src} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="scale-110 transition-transform duration-[2s] group-hover:scale-100" />
                   <div className="absolute inset-0 bg-[#05070C]/70" />

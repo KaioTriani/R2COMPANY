@@ -53,9 +53,20 @@ export function WeedingHero() {
         className="pointer-events-none absolute inset-4 border border-[#C99A5B]/35 md:inset-8"
       />
 
-      <motion.div style={{ opacity: reduce ? 1 : o }} className="container-r2 relative z-10 pb-16 md:pb-24">
+      <div aria-hidden className="absolute inset-x-8 top-[96px] z-10 flex gap-1.5 md:hidden">
+        {HERO.map((m, k) => (
+          <span key={m.src} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
+            <span
+              key={k === i ? `on-${i}` : "off"}
+              className="block h-full origin-left bg-[#C99A5B]"
+              style={{ transform: k < i ? "scaleX(1)" : "scaleX(0)", animation: k === i && !reduce ? "story 6.5s linear forwards" : undefined }}
+            />
+          </span>
+        ))}
+      </div>
+      <motion.div style={{ opacity: reduce ? 1 : o }} className="container-r2 relative z-10 pb-28 md:pb-24">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1.4, delay: 0.3 }}>
-          <Logo brand="weeding" variant="h" className="mb-10 h-8 md:h-10" color="#C99A5B" />
+          <Logo brand="weeding" variant="h" className="mb-6 h-7 md:mb-10 md:h-10" color="#C99A5B" />
         </motion.div>
         {loaded ? (
           <h1 id="w-hero" className="max-w-5xl">
@@ -65,8 +76,8 @@ export function WeedingHero() {
         ) : (
           <h1 className="invisible text-[clamp(2.6rem,7.6vw,7.8rem)]">Histórias reais. Emoções eternas.</h1>
         )}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1.4, delay: 1.2 }} className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-lg text-lg leading-relaxed text-[#FBF7F1]/80">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1.4, delay: 1.2 }} className="mt-6 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between md:gap-8">
+          <p className="max-w-lg text-base md:text-lg leading-relaxed text-[#FBF7F1]/80">
             Fotografia e storymaker para casamentos, transformando momentos únicos em lembranças que atravessam o tempo.
           </p>
           <div className="flex flex-wrap items-center gap-6">
@@ -88,13 +99,13 @@ export function WeedingHero() {
 /* ------------------------------------------------------------------ */
 export function WeedingAbout() {
   return (
-    <section id="sobre" className="relative py-28 md:py-40" aria-labelledby="w-sobre">
-      <div className="container-r2 grid gap-16 md:grid-cols-12 md:items-center">
-        <div className="relative md:col-span-5">
+    <section id="sobre" className="relative py-20 md:py-40" aria-labelledby="w-sobre">
+      <div className="container-r2 grid gap-14 md:grid-cols-12 md:items-center md:gap-16">
+        <div className="relative mx-auto w-[82%] md:col-span-5 md:w-auto">
           <Parallax speed={0.12} className="aspect-[3/4] rounded-t-full">
             <Img src={MEDIA.wedding.bride.src} alt={MEDIA.wedding.bride.alt} fill sizes="(max-width: 768px) 100vw, 40vw" />
           </Parallax>
-          <div className="absolute -bottom-8 -right-4 hidden w-40 overflow-hidden rounded-full border-4 border-bg md:block lg:w-52">
+          <div className="absolute -bottom-6 -right-1 w-28 overflow-hidden rounded-full border-4 border-bg md:-bottom-8 md:-right-4 md:w-40 lg:w-52">
             <div className="relative aspect-square">
               <Img src={MEDIA.wedding.hands.src} alt={MEDIA.wedding.hands.alt} fill sizes="200px" />
             </div>
@@ -115,9 +126,9 @@ export function WeedingAbout() {
               Enquanto a fotografia eterniza, o storymaker compartilha em tempo real os bastidores com quem está longe. Dois olhares para o mesmo dia.
             </p>
           </Reveal>
-          <Reveal delay={0.3} className="mt-12 grid grid-cols-3 gap-6 border-t border-line pt-8">
+          <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-2 border-t border-line pt-8 md:mt-12 md:grid md:grid-cols-3 md:gap-6">
             {["Olhar editorial", "Presença discreta", "Entrega cuidadosa"].map((t) => (
-              <p key={t} className="font-display text-xs uppercase leading-relaxed tracking-[0.2em] text-fg/80">
+              <p key={t} className="rounded-full border border-accent/40 px-4 py-2 font-display text-[10px] uppercase leading-relaxed tracking-[0.2em] text-fg/80 md:rounded-none md:border-0 md:p-0 md:text-xs">
                 {t}
               </p>
             ))}
@@ -133,7 +144,7 @@ export function WeedingServices() {
   const [active, setActive] = useState(0);
   const s = WEEDING_SERVICES[active];
   return (
-    <section id="servicos" className="relative bg-surface py-28 md:py-36" aria-labelledby="w-serv">
+    <section id="servicos" className="relative bg-surface py-20 md:py-36" aria-labelledby="w-serv">
       <div className="container-r2">
         <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -152,7 +163,7 @@ export function WeedingServices() {
                   onFocus={() => setActive(k)}
                   onClick={() => setActive(k)}
                   aria-expanded={active === k}
-                  className="group flex w-full items-baseline gap-6 py-6 text-left"
+                  className="group flex w-full items-baseline gap-4 py-5 text-left md:gap-6 md:py-6"
                 >
                   <span className="font-display text-xs text-muted">{String(k + 1).padStart(2, "0")}</span>
                   <span className={`flex-1 font-display text-[clamp(1.3rem,2.4vw,2rem)] uppercase tracking-tight transition-colors duration-500 ${active === k ? "text-accent" : "text-fg/80 group-hover:text-fg"}`}>
@@ -164,15 +175,18 @@ export function WeedingServices() {
                 </button>
                 <AnimatePresence initial={false}>
                   {active === k && (
-                    <motion.p
+                    <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden pb-6 pl-12 text-muted"
+                      className="overflow-hidden"
                     >
-                      {sv.text}
-                    </motion.p>
+                      <p className="pb-5 pl-10 text-muted md:pb-6 md:pl-12">{sv.text}</p>
+                      <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-2xl md:hidden">
+                        <Img src={sv.image.src} alt={sv.image.alt} fill sizes="100vw" />
+                      </div>
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </li>
@@ -197,10 +211,11 @@ const CATS = ["Todos", "Cerimônia", "Detalhes", "Pré-wedding"];
 export function WeedingGallery() {
   const [cat, setCat] = useState("Todos");
   const [lb, setLb] = useState<number | null>(null);
+  const [more, setMore] = useState(10);
   const list = WEEDING_GALLERY.filter((g) => cat === "Todos" || g.category === cat);
   const ratio = { portrait: "aspect-[3/4]", landscape: "aspect-[4/3]", square: "aspect-square" };
   return (
-    <section id="portfolio" className="py-28 md:py-36" aria-labelledby="w-port">
+    <section id="portfolio" className="py-20 md:py-36 [--more-display:none] md:[--more-display:block]" aria-labelledby="w-port">
       <div className="container-r2">
         <div className="mb-14 text-center">
           <p className="eyebrow mb-6 text-accent">Portfólio fotográfico</p>
@@ -210,7 +225,7 @@ export function WeedingGallery() {
           </h2>
         </div>
         <div className="mb-12 flex justify-center">
-          <FilterTabs label="Categorias de fotografia" options={CATS.map((c) => ({ id: c, label: c }))} value={cat} onChange={setCat} />
+          <FilterTabs label="Categorias de fotografia" options={CATS.map((c) => ({ id: c, label: c }))} value={cat} onChange={(c) => { setCat(c); setMore(10); }} />
         </div>
         <motion.div layout className="columns-2 gap-3 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5">
           <AnimatePresence mode="popLayout">
@@ -218,6 +233,7 @@ export function WeedingGallery() {
               <motion.button
                 layout
                 key={g.src}
+                style={k >= more ? { display: "var(--more-display, none)" } : undefined}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
@@ -237,6 +253,13 @@ export function WeedingGallery() {
             ))}
           </AnimatePresence>
         </motion.div>
+        {list.length > more && (
+          <div className="mt-8 flex justify-center md:hidden">
+            <Button variant="outline" onClick={() => setMore((m) => m + 10)} icon="+">
+              Ver mais fotos ({list.length - more})
+            </Button>
+          </div>
+        )}
       </div>
       <Lightbox items={list} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
     </section>
@@ -313,7 +336,7 @@ export function WeedingFilms() {
 /* ------------------------------------------------------------------ */
 export function WeedingContact() {
   return (
-    <section id="contato" className="relative overflow-hidden py-28 md:py-40" aria-labelledby="w-cta">
+    <section id="contato" className="relative overflow-hidden py-20 md:py-40" aria-labelledby="w-cta">
       <div className="absolute inset-0 opacity-25">
         <Img src={MEDIA.wedding.mountains.src} alt="" fill sizes="100vw" />
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+
 import { CREATIVE_INSTAGRAMS } from "@/content/brands";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -16,14 +18,8 @@ export function InstagramGrid({ dark = false, limit }: { dark?: boolean; limit?:
       {list.map((c, k) => (
         <Reveal key={c.handle} delay={(k % 4) * 0.06} className="swipe-item h-full sm:w-auto">
           <li className={`flex h-full flex-col overflow-hidden rounded-2xl border ${card}`}>
-            <div className="relative h-[420px] overflow-hidden bg-white">
-              <iframe
-                src={`https://www.instagram.com/${c.handle}/embed/`}
-                title={`Prévia do Instagram de ${c.name}`}
-                loading="lazy"
-                scrolling="no"
-                className="pointer-events-none absolute inset-0 h-[640px] w-full border-0"
-              />
+            <div className="relative h-[380px] sm:h-[420px] overflow-hidden bg-white">
+              <ScaledEmbed handle={c.handle} name={c.name} />
             </div>
             <div className={`mt-auto flex items-center justify-between gap-3 border-t p-5 ${dark ? "border-white/10 text-white" : "border-[#185CFF]/10 text-[#185CFF]"}`}>
               <div className="min-w-0">
@@ -44,5 +40,30 @@ export function InstagramGrid({ dark = false, limit }: { dark?: boolean; limit?:
       ))}
     </ul>
     </>
+  );
+}
+
+/** O embed do Instagram quebra abaixo de ~330px: renderiza a 360px e escala para caber no cartão. */
+function ScaledEmbed({ handle, name }: { handle: string; name: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setScale(Math.min(1.4, e.contentRect.width / 360)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="absolute inset-0">
+      <iframe
+        src={`https://www.instagram.com/${handle}/embed/`}
+        title={`Prévia do Instagram de ${name}`}
+        loading="lazy"
+        scrolling="no"
+        style={{ transform: `scale(${scale})` }}
+        className="pointer-events-none absolute left-0 top-0 h-[700px] w-[360px] origin-top-left border-0"
+      />
+    </div>
   );
 }

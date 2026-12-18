@@ -57,20 +57,27 @@ export function Ecosystem() {
           </Reveal>
         </div>
 
-        {/* desktop: painéis que expandem; mobile: cards empilhados */}
-        <div className="flex flex-col gap-4 lg:h-[78vh] lg:min-h-[620px] lg:flex-row">
+        {/* painéis que expandem: lado a lado no computador, sanfona vertical no celular */}
+        <p aria-hidden className="mb-4 font-display text-[10px] uppercase tracking-[0.25em] text-white/40 lg:hidden">Toque em uma empresa para abrir</p>
+        <div className="flex h-[84svh] max-h-[760px] min-h-[560px] flex-col gap-3 lg:h-[78vh] lg:max-h-none lg:min-h-[620px] lg:flex-row lg:gap-4">
           {SUB_BRANDS.map((b, i) => {
             const e = ECO[b];
             const isActive = active === b;
             return (
-              <Reveal key={b} delay={i * 0.1} className={`relative lg:transition-[flex-grow] lg:duration-[900ms] lg:ease-[cubic-bezier(.76,0,.24,1)] ${isActive ? "lg:flex-[2.4]" : "lg:flex-[1]"}`}>
+              <Reveal key={b} delay={i * 0.1} className={`relative min-h-0 transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(.76,0,.24,1)] ${isActive ? "flex-[4.2] lg:flex-[2.4]" : "flex-[1] lg:flex-[1]"}`}>
                 <TLink
                   href={BRANDS[b].href}
                   onMouseEnter={() => setActive(b)}
                   onFocus={() => setActive(b)}
+                  onClick={(ev) => {
+                    if (!isActive && window.innerWidth < 1024) {
+                      ev.preventDefault();
+                      setActive(b);
+                    }
+                  }}
                   data-cursor="view"
                   data-cursor-label="Entrar"
-                  className="group relative flex h-[78vh] max-h-[640px] min-h-[460px] flex-col overflow-hidden rounded-3xl lg:h-full lg:max-h-none"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl"
                   aria-label={`Conhecer a ${BRANDS[b].name}: ${BRANDS[b].descriptor}`}
                 >
                   <Img src={e.image.src} alt={e.image.alt} fill sizes="(max-width: 1024px) 100vw, 60vw" className="transition-transform duration-[1.8s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
@@ -79,22 +86,28 @@ export function Ecosystem() {
                     className="absolute inset-0 opacity-100 transition-opacity duration-700 group-hover:opacity-100 lg:opacity-0"
                     style={{ background: `linear-gradient(to top, ${b === "weeding" ? "#08225F" : b === "sports" ? "#05070C" : "#0A1230"} 0%, transparent 65%)` }}
                   />
-                  <div className="relative flex items-start justify-between p-6 md:p-8">
+                  <div className={`relative flex items-start justify-between p-5 md:p-8 ${isActive ? "" : "max-lg:hidden"}`}>
                     <span className="font-display text-sm text-white/60">{e.index}</span>
                     <span className="rounded-full border border-white/25 px-3 py-1 font-display text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur">{BRANDS[b].descriptor}</span>
                   </div>
-                  <div className="relative mt-auto p-6 md:p-8">
-                    <Logo brand={b} variant="stack" className="mb-6 h-20 md:h-24" color={ACCENT_ON_DARK[b]} />
-                    <div className={`grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-700 ${isActive ? "lg:grid-rows-[1fr] lg:opacity-100" : "lg:grid-rows-[0fr] lg:opacity-0"}`}>
+                  <div className={`relative mt-auto p-5 md:p-8 ${isActive ? "" : "max-lg:flex max-lg:h-full max-lg:items-center max-lg:justify-between max-lg:py-0"}`}>
+                    <Logo brand={b} variant="stack" className={`mb-5 h-16 md:mb-6 md:h-24 ${isActive ? "" : "max-lg:hidden"}`} color={ACCENT_ON_DARK[b]} />
+                    {!isActive && (
+                      <span className="flex w-full items-center justify-between lg:hidden">
+                        <Logo brand={b} variant="h" className="h-7" color={ACCENT_ON_DARK[b]} />
+                        <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white">+</span>
+                      </span>
+                    )}
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-700 ${isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 max-lg:hidden"}`}>
                       <div className="overflow-hidden">
-                        <p className="max-w-xl font-display text-[clamp(1.4rem,2.4vw,2.3rem)] font-semibold uppercase leading-[0.98]">
+                        <p className="max-w-xl font-display text-[clamp(1.35rem,2.4vw,2.3rem)] font-semibold uppercase leading-[0.98]">
                           {e.headline}
                         </p>
-                        <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-white/75">{e.text}</p>
+                        <p className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-white/75 md:mt-4">{e.text}</p>
                       </div>
                     </div>
                     <span
-                      className="mt-6 inline-flex items-center gap-3 whitespace-nowrap rounded-full px-6 py-3 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition-transform duration-500 group-hover:translate-x-1"
+                      className={`mt-5 inline-flex items-center gap-3 whitespace-nowrap rounded-full px-6 py-3 md:mt-6 ${isActive ? "" : "max-lg:hidden"} font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] transition-transform duration-500 group-hover:translate-x-1`}
                       style={{ background: ACCENT_ON_DARK[b], color: b === "creative" ? "#fff" : "#05070C" }}
                     >
                       Conhecer a {BRANDS[b].short} →

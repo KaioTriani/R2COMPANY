@@ -60,7 +60,9 @@ export function HomeHero() {
   return (
     <section ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#04060D] text-white" aria-labelledby="hero-title">
       {/* tríptico: uma coluna por empresa */}
-      <motion.div style={{ y: reduce ? 0 : bgY }} className="absolute inset-0 grid grid-cols-3">
+      {/* celular: fotos em tela cheia, estilo stories */}
+      <MobileReel tick={tick} loaded={loaded} reduce={!!reduce} />
+      <motion.div style={{ y: reduce ? 0 : bgY }} className="absolute inset-0 hidden grid-cols-3 md:grid">
         {SUB_BRANDS.map((b, col) => {
           const reel = REELS[b];
           const current = (tick + col) % reel.length;
@@ -147,14 +149,14 @@ export function HomeHero() {
 
           {/* as três empresas, já na primeira dobra */}
           <motion.ul
-            className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3 lg:col-span-7"
+            className="swipe-row gap-3 sm:grid sm:grid-cols-3 sm:gap-px sm:overflow-hidden sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/10 lg:col-span-7"
             initial={{ opacity: 0, y: 24 }}
             animate={loaded ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, delay: 1.3 }}
             aria-label="Empresas do grupo"
           >
             {SUB_BRANDS.map((b) => (
-              <li key={b}>
+              <li key={b} className="swipe-item !basis-[72%] overflow-hidden rounded-2xl border border-white/10 sm:!basis-auto sm:rounded-none sm:border-0">
                 <TLink
                   href={BRANDS[b].href}
                   onMouseEnter={() => setFocus(b)}
@@ -189,5 +191,46 @@ export function HomeHero() {
         </motion.button>
       </motion.div>
     </section>
+  );
+}
+
+/** Celular: as 6 fotos oficiais em sequência, com barras de progresso no estilo stories. */
+const ALL = SUB_BRANDS.flatMap((b) => REELS[b].map((m) => ({ ...m, b })));
+function MobileReel({ tick, loaded, reduce }: { tick: number; loaded: boolean; reduce: boolean }) {
+  const cur = tick % ALL.length;
+  return (
+    <motion.div
+      className="absolute inset-x-0 top-0 h-[70svh] md:hidden"
+      initial={{ opacity: 0, scale: 1.08 }}
+      animate={loaded ? { opacity: 1, scale: 1 } : {}}
+      transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {ALL.map((m, i) => (
+        <div key={m.src} className="absolute inset-0 transition-opacity duration-[1200ms]" style={{ opacity: i === cur ? 1 : 0 }}>
+          <div className="absolute inset-0" style={{ animation: !reduce && i === cur ? "kenburns 6s linear forwards" : undefined }}>
+            <Img src={m.src} alt={m.alt} fill priority={i < 2} sizes="100vw" quality={72} className="object-[50%_30%]" />
+          </div>
+        </div>
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#04060D]/70 via-[#04060D]/10 to-[#04060D]" />
+      <div className="absolute inset-x-5 top-[84px] flex gap-1.5">
+        {ALL.map((m, i) => (
+          <span key={m.src} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
+            <span
+              key={i === cur ? `on-${tick}` : "off"}
+              className="block h-full origin-left bg-white"
+              style={{ transform: i < cur ? "scaleX(1)" : "scaleX(0)", animation: i === cur && !reduce ? "story 4.2s linear forwards" : undefined }}
+            />
+          </span>
+        ))}
+      </div>
+      <span
+        key={cur}
+        className="absolute right-5 top-[100px] rounded-full px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-[#04060D] [animation:fadein_.6s_ease]"
+        style={{ background: ACCENT_ON_DARK[ALL[cur].b] }}
+      >
+        {BRANDS[ALL[cur].b].name}
+      </span>
+    </motion.div>
   );
 }

@@ -8,7 +8,7 @@ import type { Partner } from "@/content/partners";
 export function PartnerMark({ p }: { p: Partner }) {
   if (p.logo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={p.logo} alt={p.name} title={p.name} className="h-16 w-auto max-w-[220px] object-contain md:h-20 md:max-w-[260px]" draggable={false} />;
+    return <img src={p.logo} alt={p.name} title={p.name} className="h-10 w-auto max-w-[120px] object-contain sm:h-14 sm:max-w-[180px] md:h-20 md:max-w-[260px]" draggable={false} />;
   }
   const font = {
     wide: "font-display font-bold uppercase tracking-[0.28em] text-[0.95rem]",
@@ -103,7 +103,7 @@ export function PartnerMarquee({ partners, speed = 40, label }: { partners: Part
           {list.map((p, i) => (
             <div
               key={p.name + i}
-              className={`group flex h-24 items-center px-8 text-fg transition-all ${p.logo ? "opacity-90" : "opacity-40 grayscale"} duration-500 hover:opacity-100 hover:grayscale-0 md:px-12`}
+              className={`group flex h-16 items-center px-5 text-fg sm:h-24 sm:px-8 transition-all ${p.logo ? "opacity-90" : "opacity-40 grayscale"} duration-500 hover:opacity-100 hover:grayscale-0 md:px-12`}
             >
               <span className="transition-[color,transform] duration-500 group-hover:-translate-y-1 group-hover:text-accent">
                 <PartnerMark p={p} />
