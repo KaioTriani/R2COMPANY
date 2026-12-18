@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { BRANDS, LOGO_COLOR, NAV, SITE, SUB_BRANDS, brandFromPath, whatsappLink } from "@/content/site";
+import { BRANDS, INSTAGRAM, LOGO_COLOR, NAV, SITE, SUB_BRANDS, brandFromPath, whatsappLink } from "@/content/site";
 import { Logo } from "@/components/brand/Logo";
 import { TLink } from "@/components/motion/Transition";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
@@ -65,8 +65,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="transition hover:text-accent">
-                  Instagram · {SITE.instagramHandle}
+                <a href={INSTAGRAM[brand].url} target="_blank" rel="noopener noreferrer" className="transition hover:text-accent">
+                  Instagram · {INSTAGRAM[brand].handle}
                 </a>
               </li>
               <li>

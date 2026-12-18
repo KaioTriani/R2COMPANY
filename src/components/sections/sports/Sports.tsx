@@ -69,9 +69,9 @@ export function SportsHero() {
         initial={{ x: "120%" }}
         animate={loaded ? { x: "0%" } : {}}
         transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
-        className="absolute -right-24 top-[16%] z-10 hidden w-[44%] -skew-x-[24deg] bg-[#FF6200] py-4 pl-16 pr-32 shadow-[0_30px_60px_-25px_rgba(255,98,0,.7)] sm:block md:py-5"
+        className="absolute right-0 top-[16%] z-10 hidden w-[42%] bg-[#FF6200] py-4 pl-12 pr-[max(2rem,calc((100vw-1280px)/2))] shadow-[0_30px_60px_-25px_rgba(255,98,0,.7)] sm:block md:py-5"
       >
-        <div className="flex skew-x-[24deg] items-center justify-end gap-5 text-white">
+        <div className="flex items-center justify-end gap-5 text-white">
           <span className="font-display text-[10px] font-semibold uppercase leading-tight tracking-[0.28em] md:text-xs">
             Parceiro
             <br />
@@ -81,7 +81,7 @@ export function SportsHero() {
           <img src="/partners/banlek.png" alt="Banlek" className="h-9 w-auto md:h-12" />
         </div>
       </motion.div>
-      <motion.div aria-hidden initial={{ x: "120%" }} animate={loaded ? { x: "0%" } : {}} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.32 }} className="absolute -right-24 top-[calc(16%+92px)] hidden h-3 w-[30%] -skew-x-[24deg] bg-white sm:block md:top-[calc(16%+108px)] md:h-4" />
+      <motion.div aria-hidden initial={{ x: "120%" }} animate={loaded ? { x: "0%" } : {}} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.32 }} className="absolute right-0 top-[calc(16%+92px)] hidden h-3 w-[28%] bg-white sm:block md:top-[calc(16%+108px)] md:h-4" />
 
       <div className="container-r2 relative z-10 mt-auto pb-14 pt-32 md:pb-20">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={loaded ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.3 }} className="mb-8 flex items-center gap-4">

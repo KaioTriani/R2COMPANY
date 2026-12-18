@@ -43,7 +43,7 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
     <div>
       <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
         <FilterTabs label="Filtrar eventos" options={BRAND_FILTERS as unknown as { id: BrandFilter; label: string }[]} value={filter} onChange={setFilter} />
-        <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{filter === "creative" ? `${CREATIVE_INSTAGRAMS.length} marcas atendidas` : `${list.length} registros · datas ilustrativas`}</p>
+        <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{filter === "creative" ? `${limit ? 3 : CREATIVE_INSTAGRAMS.length} marcas atendidas` : `${list.length} registros · datas ilustrativas`}</p>
       </div>
       {filter !== "creative" && (
       <motion.ul layout className="grid grid-cols-1 gap-4 md:grid-flow-dense md:grid-cols-12 md:auto-rows-[260px] lg:auto-rows-[300px]">
@@ -84,7 +84,7 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
       {(filter === "creative" || filter === "all") && (
         <div className={filter === "all" ? "mt-16" : ""}>
           {filter === "all" && <p className="eyebrow mb-6 text-[#5688FF]">R2 Creative · marcas que posicionamos</p>}
-          <InstagramGrid dark />
+          <InstagramGrid dark limit={limit ? 3 : undefined} />
         </div>
       )}
       <EventModal event={open} onClose={() => setOpen(null)} />

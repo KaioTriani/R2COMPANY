@@ -2,15 +2,15 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { BRANDS, SUB_BRANDS, whatsappLink, type SubBrandId } from "@/content/site";
+import { BRANDS, SITE, SUB_BRANDS, whatsappLink, type SubBrandId } from "@/content/site";
 import { Button } from "./primitives";
 
 type Field = { name: string; label: string; type?: string; required?: boolean; options?: string[]; full?: boolean; textarea?: boolean };
 
 /**
- * Formulário em MODO DEMONSTRATIVO: não existe backend conectado.
- * Ao enviar, nada é transmitido; o usuário vê um aviso claro e pode
- * seguir pelo WhatsApp com a mensagem já montada a partir do que preencheu.
+ * Formulário de contato: envia a solicitação por e-mail para SITE.email
+ * via FormSubmit (sem backend próprio). Se o envio falhar, oferece o WhatsApp
+ * com a mensagem já montada.
  */
 export function ContactForm({
   fields,
@@ -25,6 +25,7 @@ export function ContactForm({
 }) {
   const id = useId();
   const [done, setDone] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [brand, setBrand] = useState<SubBrandId>(defaultBrand ?? "creative");
 
   // permite links como /contato?marca=sports já abrirem com a operação certa
@@ -41,29 +42,47 @@ export function ContactForm({
     { name: "mensagem", label: "Conte sobre o projeto", textarea: true, full: true, required: true },
   ];
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const lines = [`Olá, R2! Vim pelo site e quero falar com a ${BRANDS[brand].name}.`];
+    const payload: Record<string, string> = { Empresa: BRANDS[brand].name };
     list.forEach((f) => {
       const v = String(data.get(f.name) ?? "").trim();
-      if (v) lines.push(`${f.label}: ${v}`);
+      if (v) {
+        lines.push(`${f.label}: ${v}`);
+        payload[f.label] = v;
+      }
     });
     setDone(whatsappLink(lines.join("\n")));
+    setStatus("sending");
+    try {
+      const email = String(data.get("email") ?? "").trim();
+      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...payload,
+          _subject: `Nova solicitação pelo site · ${BRANDS[brand].name}`,
+          _template: "table",
+          _captcha: "false",
+          ...(email ? { _replyto: email } : {}),
+        }),
+      });
+      setStatus(res.ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <div className="relative">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <h3 className="font-display text-xl uppercase tracking-wide">{title}</h3>
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent-2/60 px-3 py-1 font-display text-[10px] uppercase tracking-[0.2em] text-accent-2">
-          <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-2" />
-          Formulário em modo demonstrativo
-        </span>
       </div>
 
       <AnimatePresence mode="wait">
-        {done ? (
+        {done && status !== "idle" ? (
           <motion.div
             key="done"
             initial={{ opacity: 0, y: 20 }}
@@ -72,19 +91,33 @@ export function ContactForm({
             className="rounded-2xl border border-line bg-surface p-8"
             role="status"
           >
-            <p className="font-display text-2xl uppercase">Nenhuma mensagem foi enviada.</p>
-            <p className="mt-4 max-w-xl text-muted">
-              Este formulário ainda não está conectado a um sistema de recebimento. Para falar com a equipe agora, continue pelo WhatsApp:
-              a mensagem já vai preenchida com o que você escreveu.
+            <p className="font-display text-2xl uppercase">
+              {status === "sending" ? "Enviando..." : status === "sent" ? "Solicitação enviada!" : "Não foi possível enviar agora."}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href={done} external>
-                Continuar no WhatsApp
-              </Button>
-              <Button variant="outline" onClick={() => setDone(null)} icon="↺">
-                Editar dados
-              </Button>
-            </div>
+            <p className="mt-4 max-w-xl text-muted">
+              {status === "sending"
+                ? "Só um instante."
+                : status === "sent"
+                  ? "Recebemos a sua mensagem e a equipe da R2 vai responder em breve. Se preferir, fale também pelo WhatsApp."
+                  : "Tente de novo em alguns minutos ou fale com a equipe agora pelo WhatsApp: a mensagem já vai preenchida com o que você escreveu."}
+            </p>
+            {status !== "sending" && (
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Button href={done} external>
+                  Falar no WhatsApp
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setDone(null);
+                    setStatus("idle");
+                  }}
+                  icon="↺"
+                >
+                  {status === "sent" ? "Nova solicitação" : "Editar dados"}
+                </Button>
+              </div>
+            )}
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-x-8 gap-y-2 md:grid-cols-2">
@@ -125,7 +158,7 @@ export function ContactForm({
             ))}
             <div className="mt-8 flex flex-wrap items-center gap-6 md:col-span-2">
               <Button type="submit">Enviar solicitação</Button>
-              <p className="max-w-sm text-xs text-muted">Modo demonstrativo: ao enviar, nenhum dado sai do seu navegador. Você poderá seguir pelo WhatsApp.</p>
+              <p className="max-w-sm text-xs text-muted">A solicitação chega direto no e-mail da R2 Company. Respondemos em breve.</p>
             </div>
           </motion.form>
         )}

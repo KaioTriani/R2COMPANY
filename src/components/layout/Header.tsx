@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ACCENT_ON_DARK, BRANDS, LOGO_COLOR, NAV, SITE, SUB_BRANDS, brandFromPath, whatsappLink } from "@/content/site";
+import { ACCENT_ON_DARK, BRANDS, INSTAGRAM, LOGO_COLOR, NAV, SITE, SUB_BRANDS, brandFromPath, whatsappLink } from "@/content/site";
 import { Logo } from "@/components/brand/Logo";
 import { TLink } from "@/components/motion/Transition";
 import { lockScroll } from "@/components/motion/SmoothScroll";
@@ -173,8 +173,8 @@ export function Header() {
                   <a className="block hover:text-accent" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                     WhatsApp
                   </a>
-                  <a className="block hover:text-accent" href={SITE.instagram} target="_blank" rel="noopener noreferrer">
-                    Instagram {SITE.instagramHandle}
+                  <a className="block hover:text-accent" href={INSTAGRAM[brand].url} target="_blank" rel="noopener noreferrer">
+                    Instagram {INSTAGRAM[brand].handle}
                   </a>
                   <a className="block hover:text-accent" href={`mailto:${SITE.email}`}>
                     {SITE.email}

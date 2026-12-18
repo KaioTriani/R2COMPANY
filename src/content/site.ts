@@ -14,9 +14,9 @@ export const SITE = {
     "A R2 Company reúne produção audiovisual, marketing esportivo e posicionamento de marca em um ecossistema criativo com três operações especializadas: R2 Wedding, R2 Sports e R2 Creative.",
   whatsapp: "5583991816116", // número publicado em r2creative.com.br
   whatsappMessage: "Olá, R2! Vim pelo site e quero conversar sobre um projeto.",
-  instagram: "https://www.instagram.com/r2.creativee/",
-  instagramHandle: "@r2.creativee",
-  email: "contato@r2companyy.com.br",
+  instagram: "https://www.instagram.com/r2.companyy/",
+  instagramHandle: "@r2.companyy",
+  email: "contato.r2companyy@gmail.com",
   address: null as string | null, // TODO: endereço ainda não fornecido
   region: "Paraíba, Brasil",
 };
@@ -91,11 +91,19 @@ export const BRANDS: Record<BrandId, Brand> = {
     colors: { primary: "#185CFF", secondary: "#5688FF", tertiary: "#FFFFFF" },
     theme: { bg: "#F4F5F8", surface: "#FFFFFF", fg: "#0A1230", muted: "rgba(10,18,48,.6)", accent: "#185CFF", accent2: "#5688FF", line: "rgba(10,18,48,.12)" },
     logo: { stack: "/brand/creative-stack.png", horizontal: "/brand/creative-h.png", ratioStack: 1014 / 944, ratioH: 1514 / 320 },
-    cover: "photo-1767130298927-2df12c33e5d6",
+    cover: "/media/r2/creative-fotografo.webp",
   },
 };
 
 export const SUB_BRANDS: SubBrandId[] = ["weeding", "sports", "creative"];
+
+/** Instagram oficial de cada empresa do grupo. */
+export const INSTAGRAM: Record<BrandId, { handle: string; url: string }> = {
+  company: { handle: "@r2.companyy", url: "https://www.instagram.com/r2.companyy/" },
+  weeding: { handle: "@r2.weddingg", url: "https://www.instagram.com/r2.weddingg/" },
+  sports: { handle: "@r2.sportss", url: "https://www.instagram.com/r2.sportss/" },
+  creative: { handle: "@r2.creativee", url: "https://www.instagram.com/r2.creativee/" },
+};
 
 export function brandFromPath(pathname: string | null): BrandId {
   if (!pathname) return "company";

@@ -4,11 +4,12 @@ import { CREATIVE_INSTAGRAMS } from "@/content/brands";
 import { Reveal } from "@/components/motion/Reveal";
 
 /** Prévia ao vivo dos Instagrams atendidos pela R2 Creative, com botão para o perfil. */
-export function InstagramGrid({ dark = false }: { dark?: boolean }) {
+export function InstagramGrid({ dark = false, limit }: { dark?: boolean; limit?: number }) {
+  const list = limit ? CREATIVE_INSTAGRAMS.slice(0, limit) : CREATIVE_INSTAGRAMS;
   const card = dark ? "border-white/10 bg-[#0B0F1A]" : "border-[#185CFF]/15 bg-white shadow-[0_24px_50px_-30px_rgba(24,92,255,.45)]";
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {CREATIVE_INSTAGRAMS.map((c, k) => (
+    <ul className={`grid gap-6 sm:grid-cols-2 ${list.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+      {list.map((c, k) => (
         <Reveal key={c.handle} delay={(k % 4) * 0.06} className="h-full">
           <li className={`flex h-full flex-col overflow-hidden rounded-2xl border ${card}`}>
             <div className="relative h-[420px] overflow-hidden bg-white">
