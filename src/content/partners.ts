@@ -21,14 +21,20 @@ export const PARTNERS_COMPANY: Partner[] = [
   { name: "Orla Hotéis", mark: "slash", style: "wide" },
 ];
 
+/** Times e parceiros reais da R2 Sports (escudos em /public/partners/times). */
 export const PARTNERS_SPORTS: Partner[] = [
-  { name: "Pulso Sports", mark: "bars", style: "heavy" },
-  { name: "Clube Atlântico", mark: "ring", style: "wide" },
-  { name: "Liga Urbana", mark: "slash", style: "heavy" },
-  { name: "Arena 83", mark: "square", style: "mono" },
-  { name: "Instituto Movimento", mark: "triangle", style: "light" },
-  { name: "Hidra Isotônicos", mark: "circle", style: "wide" },
-  { name: "Tração Pneus", mark: "bars", style: "mono" },
+  { name: "VF4", mark: "none", style: "wide", logo: "/partners/times/time-01.webp" },
+  { name: "Botafogo-PB", mark: "none", style: "wide", logo: "/partners/times/time-02.webp" },
+  { name: "Auto Esporte Clube", mark: "none", style: "wide", logo: "/partners/times/time-03.webp" },
+  { name: "Mixto Esporte Clube", mark: "none", style: "wide", logo: "/partners/times/time-04.webp" },
+  { name: "Meninos de Cristo", mark: "none", style: "wide", logo: "/partners/times/time-05.webp" },
+  { name: "FC Champagne Sport", mark: "none", style: "wide", logo: "/partners/times/time-06.webp" },
+  { name: "Start Performance", mark: "none", style: "wide", logo: "/partners/times/time-07.webp" },
+  { name: "Federação Paraibana de Futebol", mark: "none", style: "wide", logo: "/partners/times/time-08.webp" },
+  { name: "Arena Univolei", mark: "none", style: "wide", logo: "/partners/times/time-09.webp" },
+  { name: "Supercopa Categoria de Base", mark: "none", style: "wide", logo: "/partners/times/time-10.webp" },
+  { name: "Circuito VF4 de Futebol de 7", mark: "none", style: "wide", logo: "/partners/times/time-11.webp" },
+  { name: "Autocup", mark: "none", style: "wide", logo: "/partners/times/time-12.webp" },
 ];
 
 export const PARTNERS_CREATIVE: Partner[] = [

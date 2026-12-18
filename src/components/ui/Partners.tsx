@@ -8,7 +8,7 @@ import type { Partner } from "@/content/partners";
 export function PartnerMark({ p }: { p: Partner }) {
   if (p.logo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={p.logo} alt={p.name} className="h-10 w-auto" />;
+    return <img src={p.logo} alt={p.name} title={p.name} className="h-16 w-auto max-w-[180px] object-contain md:h-20" draggable={false} />;
   }
   const font = {
     wide: "font-display font-bold uppercase tracking-[0.28em] text-[0.95rem]",
@@ -103,7 +103,7 @@ export function PartnerMarquee({ partners, speed = 40, label }: { partners: Part
           {list.map((p, i) => (
             <div
               key={p.name + i}
-              className="group flex h-24 items-center px-8 text-fg opacity-40 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0 md:px-12"
+              className={`group flex h-24 items-center px-8 text-fg transition-all ${p.logo ? "opacity-90" : "opacity-40 grayscale"} duration-500 hover:opacity-100 hover:grayscale-0 md:px-12`}
             >
               <span className="transition-[color,transform] duration-500 group-hover:-translate-y-1 group-hover:text-accent">
                 <PartnerMark p={p} />
@@ -113,7 +113,7 @@ export function PartnerMarquee({ partners, speed = 40, label }: { partners: Part
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between gap-4">
-        <p className="text-xs text-muted">Marcas fictícias, apenas ilustrativas. Não representam parcerias comerciais reais.</p>
+        <p className="text-xs text-muted">{partners.every((p) => p.logo) ? "" : "Marcas fictícias, apenas ilustrativas. Não representam parcerias comerciais reais."}</p>
         <div className="flex gap-2">
           <button
             aria-label="Parceiros anteriores"

@@ -203,12 +203,12 @@ export function SportsPortfolio() {
 /* ------------------------------------------------------------------ */
 export function SportsPartners() {
   const reduce = useReducedMotion();
-  const featured = PARTNERS_SPORTS.slice(0, 4);
+  const featured = [0, 7, 9, 6].map((i) => PARTNERS_SPORTS[i]);
   const spots = [
-    { x: 18, y: 22, role: "Marca patrocinadora" },
-    { x: 82, y: 22, role: "Clube" },
-    { x: 18, y: 78, role: "Atleta" },
-    { x: 82, y: 78, role: "Evento" },
+    { x: 18, y: 22, role: "Clube" },
+    { x: 82, y: 22, role: "Federação" },
+    { x: 18, y: 78, role: "Competição" },
+    { x: 82, y: 78, role: "Performance" },
   ];
   return (
     <section className="relative overflow-hidden border-y border-line py-28 md:py-36" aria-labelledby="s-parc">
@@ -224,7 +224,7 @@ export function SportsPartners() {
             A R2 Sports fica no centro da jogada: conecta marcas, clubes, atletas e eventos para que cada patrocínio vire presença real no jogo.
           </p>
         </div>
-        <PartnerMarquee partners={PARTNERS_SPORTS} speed={70} label="Marcas parceiras da R2 Sports (demonstrativas)" />
+        <PartnerMarquee partners={PARTNERS_SPORTS} speed={70} label="Times e parceiros da R2 Sports" />
 
         {/* prancheta tática */}
         <Reveal className="mt-16">
@@ -274,7 +274,6 @@ export function SportsPartners() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-center text-xs text-muted">Diagrama ilustrativo com marcas fictícias.</p>
         </Reveal>
       </div>
     </section>
