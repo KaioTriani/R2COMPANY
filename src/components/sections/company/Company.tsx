@@ -41,41 +41,54 @@ export function CompanyHero() {
   );
 }
 
-const HISTORY = [
-  { k: "Origem", t: "Começamos pela imagem.", d: "A R2 nasce no audiovisual e no social media: produzir, registrar e contar histórias com qualidade de cinema." },
-  { k: "Especialização", t: "Cada público pede um olhar.", d: "Casamentos, esporte e marcas exigem linguagens diferentes. Em vez de fazer tudo do mesmo jeito, criamos operações especializadas." },
-  { k: "Ecossistema", t: "Três empresas, um padrão.", d: "R2 Wedding, R2 Sports e R2 Creative operam com autonomia e compartilham estrutura, método e régua de qualidade." },
-  { k: "Próximo capítulo", t: "Conexões que geram resultado.", d: "Projetos que cruzam as operações: estratégia da Creative, energia da Sports e sensibilidade audiovisual da Wedding." },
+const FRONTS = [
+  { b: "creative" as const, handle: "@r2.creativee", lead: "Posicionando você e sua marca no digital.", d: "Estratégia de conteúdo, fotografia, vídeo, design e gestão de redes sociais para empresas e instituições que querem crescer com consistência." },
+  { b: "sports" as const, handle: "@r2.sportss", lead: "Estratégia e imagem para quem move o esporte.", d: "Comunicação esportiva, cobertura de jogos, bastidores e fortalecimento da marca de clubes, projetos e atletas." },
+  { b: "weeding" as const, handle: "@r2.weddingg", lead: "Histórias contadas por imagens.", d: "Registros de casamento com sensibilidade, direção leve e um olhar cinematográfico que atravessa o tempo." },
 ];
 
 export function CompanyHistory() {
   return (
-    <section className="py-24 md:py-36" aria-labelledby="co-hist">
+    <section id="sobre" className="py-24 md:py-36" aria-labelledby="co-hist">
       <div className="container-r2 grid gap-14 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
-            <p className="eyebrow mb-6 text-accent">História</p>
+            <p className="eyebrow mb-6 text-accent">Sobre nós</p>
             <h2 id="co-hist" className="font-display text-[clamp(2rem,4vw,3.6rem)] font-semibold uppercase leading-[0.92]">
-              Como chegamos até aqui
+              Toda história merece ser bem contada
             </h2>
-            <p className="mt-6 text-sm text-muted">Texto institucional provisório, a ser validado com a R2.</p>
           </div>
         </div>
-        <ol className="relative md:col-span-7 md:col-start-6">
-          <span aria-hidden className="absolute bottom-0 left-[7px] top-2 w-px bg-line" />
-          {HISTORY.map((h, k) => (
-            <Reveal key={h.k} delay={k * 0.05}>
-              <li className="relative pb-16 pl-12 last:pb-0">
-                <span aria-hidden className="absolute left-0 top-2 h-[15px] w-[15px] rounded-full border-2 border-accent bg-bg" />
-                <p className="font-display text-xs uppercase tracking-[0.25em] text-accent">
-                  0{k + 1} · {h.k}
-                </p>
-                <h3 className="mt-3 font-display text-[clamp(1.5rem,2.6vw,2.4rem)] font-semibold uppercase leading-tight">{h.t}</h3>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{h.d}</p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="md:col-span-7 md:col-start-6">
+          <Reveal className="space-y-6 text-lg leading-relaxed text-muted md:text-xl">
+            <p className="text-fg">
+              Há 6 anos, a gente começou com uma ideia simples: toda marca, projeto ou momento importante tem uma história que merece ser bem contada. O
+              nosso trabalho é garantir que ela chegue às pessoas certas, do jeito certo.
+            </p>
+            <p>
+              Sediada em João Pessoa (PB), a R2 Company entrega soluções em comunicação, estratégia e imagem. A gente não acredita em fórmula pronta nem
+              em post só para cumprir tabela. Primeiro entendemos quem você é, o seu público e o seu objetivo. Só depois ligamos a câmera, abrimos o
+              design e colocamos a estratégia para rodar.
+            </p>
+            <p>Como atendemos universos muito diferentes, organizamos nossa atuação em três frentes especializadas:</p>
+          </Reveal>
+          <ul className="mt-12 space-y-4">
+            {FRONTS.map((f, k) => (
+              <Reveal key={f.b} delay={k * 0.08}>
+                <li className="rounded-2xl border border-line bg-surface/60 p-6 md:p-8">
+                  <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+                    <Logo brand={f.b} variant="h" className="h-7 md:h-8" color={ACCENT_ON_DARK[f.b]} />
+                    <span className="font-display text-xs uppercase tracking-[0.2em]" style={{ color: ACCENT_ON_DARK[f.b] }}>
+                      {f.handle}
+                    </span>
+                  </div>
+                  <p className="font-display text-lg font-semibold uppercase leading-snug md:text-xl">{f.lead}</p>
+                  <p className="mt-3 leading-relaxed text-muted">{f.d}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -145,36 +158,54 @@ export function CompanyStructure() {
   );
 }
 
-const PILLARS = [
-  { t: "Especialização", d: "Cada operação domina o seu território antes de qualquer coisa." },
-  { t: "Padrão de produção", d: "A mesma régua de qualidade em um casamento, um jogo ou uma campanha." },
-  { t: "Estratégia", d: "Criatividade com direção: toda entrega responde a um objetivo." },
-  { t: "Conexão", d: "Projetos que unem pessoas, marcas e histórias de verdade." },
+const VALUES = [
+  { t: "Estratégia antes da estética", d: "Imagem bonita chama atenção; imagem com propósito constrói marca." },
+  { t: "Identidade em primeiro lugar", d: "Cada cliente tem a sua voz. A gente respeita e potencializa isso." },
+  { t: "Entrega sem atalho", d: "Técnica, organização e compromisso do planejamento à entrega final." },
+  { t: "Parceria de verdade", d: "Comunicação direta, transparente e próxima em cada etapa." },
+  { t: "Evolução contínua", d: "O digital muda o tempo todo, e o nosso olhar acompanha esse ritmo para manter cada projeto atual." },
 ];
 
 export function CompanyPositioning() {
+  const big = "font-display text-[clamp(3rem,7vw,6.5rem)] font-bold uppercase leading-[0.85] tracking-[-0.03em] text-accent";
   return (
     <section className="py-24 md:py-36" aria-labelledby="co-pos">
       <div className="container-r2">
-        <div className="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <p className="eyebrow mb-6 text-accent">Posicionamento</p>
-            <h2 id="co-pos" className="font-display text-[clamp(2rem,4.8vw,4.4rem)] font-semibold uppercase leading-[0.92]">
-              <MaskText text="Transformar ideias em experiências e marcas em referências." />
-            </h2>
-          </div>
+        <h2 id="co-pos" className="sr-only">Missão, visão e valores</h2>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Reveal className="h-full">
+            <div className="flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-8 md:p-12">
+              <h3 className={big}>Missão</h3>
+              <p className="mt-10 text-xl leading-relaxed md:text-2xl">
+                Transformar estratégia e imagem em presença real, ajudando marcas, projetos esportivos e pessoas a comunicarem quem são com verdade,
+                intenção e alto padrão visual.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal className="h-full" delay={0.1}>
+            <div className="flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-8 md:p-12">
+              <h3 className={big}>Visão</h3>
+              <p className="mt-10 text-xl leading-relaxed md:text-2xl">
+                Consolidar a R2 Company como referência em comunicação e produção audiovisual na Paraíba e no Nordeste, reconhecida não só pela
+                estética do que entrega, mas pelo cuidado com cada identidade e pelo resultado que gera.
+              </p>
+            </div>
+          </Reveal>
         </div>
-        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((p, k) => (
-            <Reveal key={p.t} delay={k * 0.08} className="h-full">
-              <li className="group flex h-full min-h-[240px] flex-col bg-bg p-8 transition-colors duration-500 hover:bg-surface">
-                <span className="font-display text-sm text-accent">0{k + 1}</span>
-                <h3 className="mt-auto font-display text-2xl font-semibold uppercase">{p.t}</h3>
-                <p className="mt-3 text-muted">{p.d}</p>
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal className="mt-5">
+          <div className="rounded-2xl border border-line bg-surface/60 p-8 md:p-12">
+            <h3 className={big}>Valores</h3>
+            <ul className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+              {VALUES.map((v, k) => (
+                <li key={v.t} className="flex flex-col bg-bg p-6">
+                  <span className="font-display text-sm text-accent">0{k + 1}</span>
+                  <p className="mt-6 font-display text-lg font-semibold uppercase leading-tight">{v.t}</p>
+                  <p className="mt-3 text-muted">{v.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

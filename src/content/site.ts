@@ -16,7 +16,7 @@ export const SITE = {
   whatsappMessage: "Olá, R2! Vim pelo site e quero conversar sobre um projeto.",
   instagram: "https://www.instagram.com/r2.creativee/",
   instagramHandle: "@r2.creativee",
-  email: "contato@r2creative.com.br", // TODO: confirmar e-mail oficial
+  email: "contato@r2companyy.com.br",
   address: null as string | null, // TODO: endereço ainda não fornecido
   region: "Paraíba, Brasil",
 };
