@@ -9,7 +9,7 @@ import { Img } from "@/components/ui/primitives";
 export function BrandCrossLinks({ current }: { current: SubBrandId }) {
   const others = SUB_BRANDS.filter((s) => s !== current);
   return (
-    <section className="border-t border-line bg-[#04060D] py-16 text-white md:py-20" aria-label="Outras empresas do grupo R2">
+    <section className={`border-t border-line py-16 text-white md:py-20 ${current === "creative" ? "bg-[#185CFF]" : "bg-[#04060D]"}`} aria-label="Outras empresas do grupo R2">
       <div className="container-r2">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>

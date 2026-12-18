@@ -47,15 +47,15 @@
 }
 
 [data-brand="creative"] {
-  --bg: #f4f5f8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --fg: #0a1230;
-  --muted: rgba(10, 18, 48, 0.6);
+  --fg: #185cff;
+  --muted: #5688ff;
   --accent: #185cff;
   --accent-2: #5688ff;
-  --accent-3: #0a1230;
+  --accent-3: #5688ff;
   --on-accent: #ffffff;
-  --line: rgba(10, 18, 48, 0.12);
+  --line: rgba(24, 92, 255, 0.18);
   --grain-opacity: 0.035;
 }
 

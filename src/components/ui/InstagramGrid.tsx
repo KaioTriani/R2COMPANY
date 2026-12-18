@@ -1,0 +1,42 @@
+"use client";
+
+import { CREATIVE_INSTAGRAMS } from "@/content/brands";
+import { Reveal } from "@/components/motion/Reveal";
+
+/** Prévia ao vivo dos Instagrams atendidos pela R2 Creative, com botão para o perfil. */
+export function InstagramGrid({ dark = false }: { dark?: boolean }) {
+  const card = dark ? "border-white/10 bg-[#0B0F1A]" : "border-[#185CFF]/15 bg-white shadow-[0_24px_50px_-30px_rgba(24,92,255,.45)]";
+  return (
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {CREATIVE_INSTAGRAMS.map((c, k) => (
+        <Reveal key={c.handle} delay={(k % 4) * 0.06} className="h-full">
+          <li className={`flex h-full flex-col overflow-hidden rounded-2xl border ${card}`}>
+            <div className="relative h-[420px] overflow-hidden bg-white">
+              <iframe
+                src={`https://www.instagram.com/${c.handle}/embed/`}
+                title={`Prévia do Instagram de ${c.name}`}
+                loading="lazy"
+                scrolling="no"
+                className="pointer-events-none absolute inset-0 h-[640px] w-full border-0"
+              />
+            </div>
+            <div className={`mt-auto flex items-center justify-between gap-3 border-t p-5 ${dark ? "border-white/10 text-white" : "border-[#185CFF]/10 text-[#185CFF]"}`}>
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-semibold uppercase">{c.name}</p>
+                <p className={`truncate text-xs ${dark ? "text-white/60" : "text-[#5688FF]"}`}>@{c.handle}</p>
+              </div>
+              <a
+                href={`https://www.instagram.com/${c.handle}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 rounded-full bg-[#185CFF] px-4 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#5688FF]"
+              >
+                Ver Instagram
+              </a>
+            </div>
+          </li>
+        </Reveal>
+      ))}
+    </ul>
+  );
+}

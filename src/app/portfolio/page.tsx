@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PortfolioGrid } from "@/components/sections/shared";
 import { FinalCTA } from "@/components/sections/home/Sections";
-import { DemoNote } from "@/components/ui/primitives";
 import { PortfolioHeading } from "./PortfolioHeading";
 
 export const metadata: Metadata = {
@@ -17,9 +16,7 @@ export default function PortfolioPage() {
       <section className="pb-24 pt-36 md:pb-36 md:pt-44">
         <div className="container-r2">
           <PortfolioHeading />
-          <div className="mb-10 mt-8">
-            <DemoNote>Projetos ilustrativos até a entrada do portfólio oficial</DemoNote>
-          </div>
+          <div className="mb-10 mt-8" />
           <PortfolioGrid />
         </div>
       </section>

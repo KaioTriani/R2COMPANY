@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { CreativeHero, CreativeManifesto, CreativePartners, CreativePortfolio, CreativeProcess, CreativeServices } from "@/components/sections/creative/Creative";
-import { FinalCTA } from "@/components/sections/home/Sections";
+import { CreativeCTA, CreativeHero, CreativeManifesto, CreativePartners, CreativePortfolio, CreativeProcess, CreativeServices } from "@/components/sections/creative/Creative";
 import { BrandCrossLinks } from "@/components/sections/CrossLinks";
-import { MEDIA } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "R2 Creative · Posicionamento de marca",
@@ -27,13 +25,7 @@ export default function CreativePage() {
       <CreativePortfolio />
       <CreativePartners />
       <div id="contato">
-        <FinalCTA
-          title="Sua marca merece ser lembrada."
-          text="Conte onde sua marca está hoje e onde ela quer chegar. A R2 Creative desenha o caminho."
-          cta="Desenvolva seu projeto com a R2 Creative"
-          href="/contato?marca=creative"
-          image={MEDIA.studio.desk}
-        />
+        <CreativeCTA />
       </div>
       <BrandCrossLinks current="creative" />
     </div>

@@ -8,6 +8,8 @@ import { BRANDS, type SubBrandId } from "@/content/site";
 import type { Film } from "@/content/brands";
 import { EventModal, FilmPlayer, ProjectModal } from "@/components/ui/overlays";
 import { FilterTabs, Img } from "@/components/ui/primitives";
+import { InstagramGrid } from "@/components/ui/InstagramGrid";
+import { CREATIVE_INSTAGRAMS } from "@/content/brands";
 
 const BRAND_FILTERS = [
   { id: "all", label: "Todos" },
@@ -33,7 +35,7 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
   const [filter, setFilter] = useState<BrandFilter>(initial);
   const [open, setOpen] = useState<EventItem | null>(null);
   const list = useMemo(() => {
-    const l = EVENTS.filter((e) => filter === "all" || e.brand === filter);
+    const l = EVENTS.filter((e) => e.brand !== "creative" && (filter === "all" || e.brand === filter));
     return limit ? l.slice(0, limit) : l;
   }, [filter, limit]);
 
@@ -41,8 +43,9 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
     <div>
       <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
         <FilterTabs label="Filtrar eventos" options={BRAND_FILTERS as unknown as { id: BrandFilter; label: string }[]} value={filter} onChange={setFilter} />
-        <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{list.length} registros · datas ilustrativas</p>
+        <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{filter === "creative" ? `${CREATIVE_INSTAGRAMS.length} marcas atendidas` : `${list.length} registros · datas ilustrativas`}</p>
       </div>
+      {filter !== "creative" && (
       <motion.ul layout className="grid grid-cols-1 gap-4 md:grid-flow-dense md:grid-cols-12 md:auto-rows-[260px] lg:auto-rows-[300px]">
         <AnimatePresence mode="popLayout">
           {list.map((e, i) => (
@@ -77,6 +80,13 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
           ))}
         </AnimatePresence>
       </motion.ul>
+      )}
+      {(filter === "creative" || filter === "all") && (
+        <div className={filter === "all" ? "mt-16" : ""}>
+          {filter === "all" && <p className="eyebrow mb-6 text-[#5688FF]">R2 Creative · marcas que posicionamos</p>}
+          <InstagramGrid dark />
+        </div>
+      )}
       <EventModal event={open} onClose={() => setOpen(null)} />
     </div>
   );
@@ -101,7 +111,7 @@ export function PortfolioGrid({
   const [project, setProject] = useState<Project | null>(null);
   const [film, setFilm] = useState<Film | null>(null);
 
-  const list = PROJECTS.filter((p) => (brand ? p.brand === brand : true)).filter((p) =>
+  const list = PROJECTS.filter((p) => (brand ? p.brand === brand : p.brand !== "creative")).filter((p) =>
     filter === "all" ? true : brand ? p.category === filter : p.brand === filter,
   );
 
@@ -115,8 +125,13 @@ export function PortfolioGrid({
     <div>
       <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
         <FilterTabs label={`Filtrar portfólio ${brand ?? "grupo"}`} options={filters} value={filter} onChange={setFilter} />
-        {!list.every((p) => p.official) && <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">Projetos demonstrativos</p>}
+        {!brand && filter === "creative" ? (
+          <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{CREATIVE_INSTAGRAMS.length} marcas atendidas</p>
+        ) : (
+          !list.every((p) => p.official) && <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">Projetos demonstrativos</p>
+        )}
       </div>
+      {(brand || filter !== "creative") && (
       <motion.ul layout className="grid grid-cols-1 gap-5 md:grid-cols-12">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
@@ -161,6 +176,13 @@ export function PortfolioGrid({
           ))}
         </AnimatePresence>
       </motion.ul>
+      )}
+      {!brand && (filter === "creative" || filter === "all") && (
+        <div className={filter === "all" ? "mt-16" : ""}>
+          {filter === "all" && <p className="eyebrow mb-6 text-[#5688FF]">R2 Creative · marcas que posicionamos</p>}
+          <InstagramGrid dark />
+        </div>
+      )}
       <ProjectModal project={project} onClose={() => setProject(null)} onFilm={(f) => setFilm(f)} />
       <FilmPlayer film={film} onClose={() => setFilm(null)} />
     </div>

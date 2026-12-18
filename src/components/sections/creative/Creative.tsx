@@ -2,12 +2,13 @@
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
-import { CREATIVE_INSTAGRAMS, CREATIVE_PROCESS, CREATIVE_SERVICES } from "@/content/brands";
+import { CREATIVE_PROCESS, CREATIVE_SERVICES } from "@/content/brands";
 import { PARTNERS_CREATIVE } from "@/content/partners";
 import { Logo } from "@/components/brand/Logo";
 import { MaskText, Reveal } from "@/components/motion/Reveal";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
-import { Button, useLoaded } from "@/components/ui/primitives";
+import { Button, Img, useLoaded } from "@/components/ui/primitives";
+import { InstagramGrid } from "@/components/ui/InstagramGrid";
 import { PartnerMarquee } from "@/components/ui/Partners";
 
 /* ------------------------------------------------------------------ */
@@ -16,7 +17,7 @@ import { PartnerMarquee } from "@/components/ui/Partners";
 export function CreativeHero() {
   const loaded = useLoaded();
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-white text-[#0B1B4D]" aria-labelledby="c-hero">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-white text-[#185CFF]" aria-labelledby="c-hero">
       {/* grade editorial */}
       <div aria-hidden className="absolute inset-0 container-r2 grid grid-cols-4 md:grid-cols-12">
         {Array.from({ length: 12 }).map((_, k) => (
@@ -54,7 +55,7 @@ export function CreativeHero() {
           <h1 className="invisible text-[clamp(2.8rem,8.4vw,9.4rem)]">Posicionando você e sua marca no digital.</h1>
         )}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: 1.1 }}>
-          <p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-[#0B1B4D]/70 md:text-xl">
+          <p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-[#5688FF] md:text-xl">
             Estratégia de conteúdo, fotografia, vídeo, design e gestão de redes sociais para empresas e instituições que querem crescer com
             consistência. Primeiro definimos o lugar que a sua marca vai ocupar. Depois, tudo o que ela publica trabalha para chegar lá.
           </p>
@@ -153,7 +154,7 @@ export function CreativeServices() {
               <h3 className="col-span-10 font-display text-[clamp(1.5rem,3.4vw,3rem)] font-semibold uppercase leading-none tracking-tight transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-accent md:col-span-6">
                 {s.title}
               </h3>
-              <p className="col-span-10 col-start-3 text-[#0B1B4D]/75 md:col-span-5 md:col-start-8">{s.text}</p>
+              <p className="col-span-10 col-start-3 text-[#5688FF] md:col-span-5 md:col-start-8">{s.text}</p>
             </li>
           ))}
         </ul>
@@ -190,7 +191,7 @@ export function CreativeProcess() {
 /* ------------------------------------------------------------------ */
 export function CreativePortfolio() {
   return (
-    <section id="portfolio" className="bg-[#EEF3FF] py-28 md:py-40" aria-labelledby="c-port">
+    <section id="portfolio" className="bg-white py-28 md:py-40" aria-labelledby="c-port">
       <div className="container-r2">
         <div className="mb-14 grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
@@ -199,41 +200,11 @@ export function CreativePortfolio() {
               Marcas que <span className="text-accent">posicionamos</span>
             </h2>
           </div>
-          <p className="text-[#0B1B4D]/70 md:col-span-4">
+          <p className="text-[#5688FF] md:col-span-4">
             Perfis que a R2 Creative cuida ou já cuidou. A prévia mostra os posts mais recentes de cada marca, direto do Instagram.
           </p>
         </div>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CREATIVE_INSTAGRAMS.map((c, k) => (
-            <Reveal key={c.handle} delay={(k % 4) * 0.06} className="h-full">
-              <li className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#185CFF]/15 bg-white shadow-[0_24px_50px_-30px_rgba(24,92,255,.45)]">
-                <div className="relative h-[420px] overflow-hidden bg-[#F5F7FF]">
-                  <iframe
-                    src={`https://www.instagram.com/${c.handle}/embed/`}
-                    title={`Prévia do Instagram de ${c.name}`}
-                    loading="lazy"
-                    scrolling="no"
-                    className="pointer-events-none absolute inset-0 h-[640px] w-full border-0"
-                  />
-                </div>
-                <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#185CFF]/10 p-5">
-                  <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-semibold uppercase">{c.name}</p>
-                    <p className="truncate text-xs text-[#0B1B4D]/60">@{c.handle}</p>
-                  </div>
-                  <a
-                    href={`https://www.instagram.com/${c.handle}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 rounded-full bg-[#185CFF] px-4 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#5688FF]"
-                  >
-                    Ver Instagram
-                  </a>
-                </div>
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+        <InstagramGrid />
       </div>
     </section>
   );
@@ -249,6 +220,41 @@ export function CreativePartners() {
           <MaskText text="Marcas que confiam no nosso olhar." />
         </h2>
         <PartnerMarquee partners={PARTNERS_CREATIVE} speed={35} label="Empresas parceiras da R2 Creative" />
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* CTA final com a equipe                                              */
+/* ------------------------------------------------------------------ */
+export function CreativeCTA() {
+  return (
+    <section className="bg-[#185CFF] py-24 text-white md:py-32" aria-labelledby="c-cta">
+      <div className="container-r2 grid items-center gap-14 md:grid-cols-12 md:gap-10">
+        <div className="order-2 text-center md:order-1 md:col-span-6 md:text-left">
+          <p className="eyebrow mb-8 text-white/70">Vamos criar juntos</p>
+          <h2 id="c-cta" className="font-display text-[clamp(2.4rem,5.6vw,5.4rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em]">
+            <MaskText text="Sua marca merece" className="block" />
+            <MaskText text="ser lembrada." className="block" />
+          </h2>
+          <Reveal delay={0.2}>
+            <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/85 md:mx-0">
+              Conte onde sua marca está hoje e onde ela quer chegar. A equipe da R2 Creative desenha o caminho.
+            </p>
+            <a
+              href="/contato?marca=creative"
+              className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-9 py-5 font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#185CFF] transition-colors hover:bg-[#5688FF] hover:text-white"
+            >
+              Desenvolva seu projeto com a R2 Creative →
+            </a>
+          </Reveal>
+        </div>
+        <Reveal className="order-1 md:order-2 md:col-span-5 md:col-start-8">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl ring-1 ring-white/20">
+            <Img src="/media/r2/equipe-creative.webp" alt="Equipe da R2 Creative" fill sizes="(max-width: 768px) 90vw, 40vw" className="object-[50%_45%]" />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
