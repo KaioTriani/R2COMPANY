@@ -111,7 +111,7 @@ export function Ecosystem() {
 }
 
 /* ================================================================== */
-/* 06 · SOBRE: narrativa guiada pelo scroll                            */
+/* 05 · SOBRE: narrativa guiada pelo scroll                            */
 /* ================================================================== */
 function Node({ brand, progress, from, to, pos }: { brand: SubBrandId; progress: MotionValue<number>; from: number; to: number; pos: string }) {
   const opacity = useTransform(progress, [from, to], [0, 1]);
@@ -165,7 +165,7 @@ export function AboutNarrative() {
         <div className="container-r2 grid w-full items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow mb-6 flex items-center gap-3 text-[#185CFF]">
-              <span className="text-white/40">06</span>
+              <span className="text-white/40">05</span>
               <span aria-hidden className="h-px w-8 bg-current" />
               Sobre a R2 Company
             </p>

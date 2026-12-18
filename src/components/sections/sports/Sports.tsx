@@ -9,7 +9,7 @@ import { MaskText, Reveal } from "@/components/motion/Reveal";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
 import { Button, DemoNote, Img, useLoaded } from "@/components/ui/primitives";
 import { FilmPlayer } from "@/components/ui/overlays";
-import { PartnerMarquee, PartnerMark } from "@/components/ui/Partners";
+import { PartnerMarquee } from "@/components/ui/Partners";
 import { PortfolioGrid, TypeMarquee } from "@/components/sections/shared";
 
 /** Fundo da abertura: só as fotos oficiais da R2 Sports. */
@@ -199,17 +199,9 @@ export function SportsPortfolio() {
 }
 
 /* ------------------------------------------------------------------ */
-/* PARCEIROS: faixa + prancheta tática da relação marca/atleta/evento  */
+/* PARCEIROS: faixa com os escudos dos times                         */
 /* ------------------------------------------------------------------ */
 export function SportsPartners() {
-  const reduce = useReducedMotion();
-  const featured = [0, 7, 9, 6].map((i) => PARTNERS_SPORTS[i]);
-  const spots = [
-    { x: 18, y: 22, role: "Clube" },
-    { x: 82, y: 22, role: "Federação" },
-    { x: 18, y: 78, role: "Competição" },
-    { x: 82, y: 78, role: "Performance" },
-  ];
   return (
     <section className="relative overflow-hidden border-y border-line py-28 md:py-36" aria-labelledby="s-parc">
       <div className="container-r2">
@@ -226,55 +218,6 @@ export function SportsPartners() {
         </div>
         <PartnerMarquee partners={PARTNERS_SPORTS} speed={70} label="Times e parceiros da R2 Sports" />
 
-        {/* prancheta tática */}
-        <Reveal className="mt-16">
-          <div className="relative mx-auto aspect-[16/10] max-w-5xl overflow-hidden rounded-2xl border border-line bg-[#0A1A10]">
-            <svg viewBox="0 0 100 62.5" className="absolute inset-0 h-full w-full" aria-hidden preserveAspectRatio="none">
-              <g fill="none" stroke="rgba(193,255,114,.22)" strokeWidth=".25">
-                <rect x="3" y="3" width="94" height="56.5" />
-                <line x1="50" y1="3" x2="50" y2="59.5" />
-                <circle cx="50" cy="31.25" r="8" />
-                <rect x="3" y="18" width="12" height="26.5" />
-                <rect x="85" y="18" width="12" height="26.5" />
-              </g>
-              {spots.map((s, k) => (
-                <motion.line
-                  key={k}
-                  x1="50"
-                  y1="31.25"
-                  x2={s.x}
-                  y2={s.y * 0.625}
-                  stroke={k % 2 ? "#FF6200" : "#C1FF72"}
-                  strokeWidth=".4"
-                  strokeDasharray="1.2 1"
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1.2, delay: 0.3 + k * 0.15 }}
-                />
-              ))}
-            </svg>
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <motion.div
-                animate={reduce ? {} : { boxShadow: ["0 0 0 0 rgba(193,255,114,.5)", "0 0 0 24px rgba(193,255,114,0)"] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="flex h-24 w-24 items-center justify-center rounded-full bg-[#C1FF72] p-4 md:h-32 md:w-32 md:p-6"
-              >
-                <Logo brand="sports" variant="stack" className="w-full" color="#05070C" />
-              </motion.div>
-            </div>
-            {spots.map((s, k) => (
-              <div key={k} className="absolute -translate-x-1/2 -translate-y-1/2 text-center" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
-                <div className="rounded-lg border border-white/15 bg-[#05070C]/85 px-3 py-2 text-white backdrop-blur md:px-4 md:py-3">
-                  <div className="scale-75 md:scale-90">
-                    <PartnerMark p={featured[k]} />
-                  </div>
-                </div>
-                <p className="mt-2 font-display text-[9px] uppercase tracking-[0.2em] text-[#C1FF72] md:text-[10px]">{s.role}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );
