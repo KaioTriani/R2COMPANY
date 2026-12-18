@@ -68,13 +68,24 @@ export const SPORTS_FILMS: Film[] = [
 ];
 
 export const CREATIVE_SERVICES: Service[] = [
-  { title: "Estratégia de marca", text: "Diagnóstico, propósito e plataforma de marca para orientar todas as decisões.", image: MEDIA.studio.desk },
-  { title: "Posicionamento", text: "O lugar que a sua marca quer ocupar na mente do público, dito com clareza.", image: MEDIA.studio.magazines },
-  { title: "Identidade visual", text: "Sistemas visuais pensados para durar e funcionar em qualquer ponto de contato.", image: MEDIA.studio.mural },
-  { title: "Planejamento de comunicação", text: "Calendário, canais e mensagens organizados a partir do posicionamento.", image: MEDIA.studio.plants },
-  { title: "Campanhas publicitárias", text: "Ideias com conceito, do roteiro à veiculação.", image: MEDIA.studio.photoSet },
-  { title: "Produção de conteúdo", text: "Foto, vídeo e design para manter a marca presente com qualidade.", image: MEDIA.production.cinemaCam },
-  { title: "Direção de arte", text: "O cuidado com cada imagem para que tudo pareça vir do mesmo lugar.", image: MEDIA.studio.paint },
+  { title: "Posicionamento de marca", text: "Definimos o lugar que a sua marca vai ocupar, a mensagem central e o tom de voz. É a base de todo o resto.", image: MEDIA.studio.desk },
+  { title: "Estratégia de conteúdo", text: "Pautas, linhas editoriais e calendário pensados a partir do posicionamento, não do improviso.", image: MEDIA.studio.magazines },
+  { title: "Gestão de redes sociais", text: "Planejamento, publicação e acompanhamento para a marca crescer com consistência.", image: MEDIA.studio.plants },
+  { title: "Fotografia", text: "Imagens que mostram a marca como ela quer ser vista, com direção e tratamento próprios.", image: MEDIA.studio.photoSet },
+  { title: "Vídeo", text: "Reels, institucionais e bastidores com roteiro e edição a serviço da estratégia.", image: MEDIA.production.cinemaCam },
+  { title: "Design", text: "Identidade visual e peças que fazem tudo parecer vir do mesmo lugar.", image: MEDIA.studio.mural },
+];
+
+/** Instagrams que a R2 Creative cuida ou já cuidou (prévia via embed público do Instagram). */
+export const CREATIVE_INSTAGRAMS = [
+  { name: "Sea Offices", handle: "seaoffices" },
+  { name: "HL Advocacia", handle: "helderloureiroadvocacia" },
+  { name: "Meridiano Engenharia", handle: "meridianoengenharia" },
+  { name: "Líder Imobiliária", handle: "liderimoveisjp" },
+  { name: "Vivari", handle: "vivari.saude" },
+  { name: "SLC Barbearia", handle: "slcbarbearia_" },
+  { name: "Demelo Advocacia", handle: "demeloadvocacia" },
+  { name: "Oficina Auto Stilo", handle: "oficinaautostilo" },
 ];
 
 export const CREATIVE_PROCESS = [

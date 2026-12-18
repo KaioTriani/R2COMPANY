@@ -25,8 +25,8 @@ const BRAND_TAG: Record<SubBrandId, string> = { weeding: "#C99A5B", sports: "#C1
 const SIZE: Record<EventItem["size"], string> = {
   xl: "md:col-span-7 md:row-span-2 aspect-[4/5] md:aspect-auto",
   tall: "md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto",
-  wide: "md:col-span-7 aspect-[16/10]",
-  sm: "md:col-span-5 aspect-[16/10]",
+  wide: "md:col-span-7 aspect-[16/10] md:aspect-auto",
+  sm: "md:col-span-5 aspect-[16/10] md:aspect-auto",
 };
 
 export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial?: BrandFilter }) {
@@ -43,7 +43,7 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
         <FilterTabs label="Filtrar eventos" options={BRAND_FILTERS as unknown as { id: BrandFilter; label: string }[]} value={filter} onChange={setFilter} />
         <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{list.length} registros · datas ilustrativas</p>
       </div>
-      <motion.ul layout className="grid auto-rows-[minmax(0,1fr)] grid-cols-1 gap-4 md:grid-flow-dense md:grid-cols-12 md:auto-rows-[260px] lg:auto-rows-[300px]">
+      <motion.ul layout className="grid grid-cols-1 gap-4 md:grid-flow-dense md:grid-cols-12 md:auto-rows-[260px] lg:auto-rows-[300px]">
         <AnimatePresence mode="popLayout">
           {list.map((e, i) => (
             <motion.li

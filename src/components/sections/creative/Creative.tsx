@@ -1,95 +1,78 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { useRef, type MouseEvent } from "react";
-import { MEDIA } from "@/content/media";
-import { CREATIVE_PROCESS, CREATIVE_SERVICES } from "@/content/brands";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef } from "react";
+import { CREATIVE_INSTAGRAMS, CREATIVE_PROCESS, CREATIVE_SERVICES } from "@/content/brands";
 import { PARTNERS_CREATIVE } from "@/content/partners";
 import { Logo } from "@/components/brand/Logo";
 import { MaskText, Reveal } from "@/components/motion/Reveal";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
-import { Button, DemoNote, Img, useLoaded } from "@/components/ui/primitives";
+import { Button, useLoaded } from "@/components/ui/primitives";
 import { PartnerMarquee } from "@/components/ui/Partners";
-import { PortfolioGrid } from "@/components/sections/shared";
 
 /* ------------------------------------------------------------------ */
-/* HERO: composição editorial com imagens flutuantes                   */
+/* HERO: tipográfico, só as cores e fontes da marca                    */
 /* ------------------------------------------------------------------ */
-const FLOAT = [
-  { m: MEDIA.studio.photoSet, cls: "left-[4%] top-[18%] w-[22vw] max-w-[300px] aspect-[3/4]", depth: 30, delay: 0.5 },
-  { m: MEDIA.studio.mural, cls: "right-[6%] top-[14%] w-[18vw] max-w-[260px] aspect-square", depth: -40, delay: 0.65 },
-  { m: MEDIA.production.cinemaCam, cls: "right-[14%] bottom-[10%] w-[24vw] max-w-[340px] aspect-[4/3]", depth: 55, delay: 0.8 },
-  { m: MEDIA.studio.magazines, cls: "left-[16%] bottom-[8%] w-[14vw] max-w-[200px] aspect-[3/4]", depth: -25, delay: 0.95 },
-];
-
-function Floating({ f, mx, my, loaded }: { f: (typeof FLOAT)[number]; mx: MotionValue<number>; my: MotionValue<number>; loaded: boolean }) {
-  const x = useTransform(mx, (v) => v * f.depth);
-  const y = useTransform(my, (v) => v * f.depth);
-  return (
-    <motion.div style={{ x, y }} className={`absolute hidden md:block ${f.cls}`}>
-      <motion.div
-        initial={{ clipPath: "inset(100% 0 0 0)" }}
-        animate={loaded ? { clipPath: "inset(0% 0 0 0)" } : {}}
-        transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1], delay: f.delay }}
-        className="relative h-full w-full overflow-hidden shadow-[0_30px_60px_-30px_rgba(10,18,48,.45)]"
-      >
-        <Img src={f.m.src} alt={f.m.alt} fill sizes="25vw" />
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export function CreativeHero() {
   const loaded = useLoaded();
-  const reduce = useReducedMotion();
-  const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
-  const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 20 });
-  const move = (e: MouseEvent) => {
-    if (reduce) return;
-    mx.set(e.clientX / window.innerWidth - 0.5);
-    my.set(e.clientY / window.innerHeight - 0.5);
-  };
   return (
-    <section onMouseMove={move} className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#F4F5F8] text-[#0A1230]" aria-labelledby="c-hero">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-white text-[#0B1B4D]" aria-labelledby="c-hero">
       {/* grade editorial */}
       <div aria-hidden className="absolute inset-0 container-r2 grid grid-cols-4 md:grid-cols-12">
         {Array.from({ length: 12 }).map((_, k) => (
-          <span key={k} className={`border-l border-[#0A1230]/[0.06] ${k > 3 ? "hidden md:block" : ""}`} />
+          <span key={k} className={`border-l border-[#185CFF]/[0.07] ${k > 3 ? "hidden md:block" : ""}`} />
         ))}
       </div>
-      {FLOAT.map((f) => (
-        <Floating key={f.m.src} f={f} mx={mx} my={my} loaded={loaded} />
-      ))}
+      {/* faixa azul da identidade */}
+      <motion.div
+        aria-hidden
+        initial={{ scaleX: 0 }}
+        animate={loaded ? { scaleX: 1 } : {}}
+        transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
+        className="absolute left-0 top-0 h-2 w-full origin-left bg-[linear-gradient(90deg,#185CFF,#5688FF)]"
+      />
 
-      <div className="container-r2 relative z-10 pt-28 text-center">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: 0.3 }} className="mb-10 flex justify-center">
-          <Logo brand="creative" variant="h" className="h-8 md:h-10" color="#185CFF" />
+      <div className="container-r2 relative z-10 pb-24 pt-36 text-center">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: 0.3 }} className="mb-8 flex justify-center">
+          <Logo brand="creative" variant="h" className="h-9 md:h-11" color="#185CFF" />
         </motion.div>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={loaded ? { opacity: 1 } : {}}
+          transition={{ duration: 1, delay: 0.4 }}
+          className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#185CFF]/25 px-5 py-2 font-display text-[11px] uppercase tracking-[0.3em] text-[#185CFF]"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[#185CFF]" /> Especialistas em posicionamento de marca
+        </motion.p>
         {loaded ? (
-          <h1 id="c-hero" className="mx-auto max-w-[14ch] font-display text-[clamp(3rem,9.6vw,10.5rem)] font-bold uppercase leading-[0.84] tracking-[-0.045em]">
-            <MaskText text="Criatividade" animateOnMount delay={0.45} className="block" />
-            <MaskText text="que constrói" animateOnMount delay={0.6} className="block text-[#185CFF]" />
-            <MaskText text="marcas." animateOnMount delay={0.75} className="block" />
+          <h1 id="c-hero" className="mx-auto max-w-[16ch] font-display text-[clamp(2.8rem,8.4vw,9.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em]">
+            <MaskText text="Posicionando" animateOnMount delay={0.45} className="block text-[#185CFF]" />
+            <MaskText text="você e sua marca" animateOnMount delay={0.6} className="block" />
+            <MaskText text="no digital." animateOnMount delay={0.75} className="block text-[#5688FF]" />
           </h1>
         ) : (
-          <h1 className="invisible text-[clamp(3rem,9.6vw,10.5rem)]">Criatividade que constrói marcas.</h1>
+          <h1 className="invisible text-[clamp(2.8rem,8.4vw,9.4rem)]">Posicionando você e sua marca no digital.</h1>
         )}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={loaded ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, delay: 1.1 }}>
-          <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-[#0A1230]/70">
-            Posicionamento de marca, estratégia e comunicação para empresas que desejam ser reconhecidas e valorizadas.
+          <p className="mx-auto mt-10 max-w-2xl text-lg leading-relaxed text-[#0B1B4D]/70 md:text-xl">
+            Estratégia de conteúdo, fotografia, vídeo, design e gestão de redes sociais para empresas e instituições que querem crescer com
+            consistência. Primeiro definimos o lugar que a sua marca vai ocupar. Depois, tudo o que ela publica trabalha para chegar lá.
           </p>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Button onClick={() => scrollToTarget("#portfolio")} icon="↓">
-              Explore nosso universo
+              Marcas que posicionamos
+            </Button>
+            <Button href="/contato?marca=creative" variant="outline">
+              Fale com a Creative
             </Button>
           </div>
         </motion.div>
       </div>
-      <p className="absolute bottom-8 left-0 right-0 container-r2 hidden justify-between font-display text-[10px] uppercase tracking-[0.3em] text-[#0A1230]/50 md:flex" aria-hidden>
+      <p className="absolute bottom-8 left-0 right-0 container-r2 hidden justify-between font-display text-[10px] uppercase tracking-[0.3em] text-[#185CFF]/60 md:flex" aria-hidden>
+        <span>Posicionamento</span>
         <span>Estratégia</span>
-        <span>Identidade</span>
-        <span>Campanha</span>
         <span>Conteúdo</span>
+        <span>Presença digital</span>
       </p>
     </section>
   );
@@ -99,7 +82,7 @@ export function CreativeHero() {
 /* MANIFESTO: palavras acendem conforme o scroll                       */
 /* ------------------------------------------------------------------ */
 const MANIFESTO =
-  "Marcas não nascem referências. Elas são construídas com clareza sobre quem são, coragem para ocupar um território e consistência em cada detalhe. A R2 Creative existe para fazer essa construção acontecer.";
+  "Posicionamento é decidir o lugar que a sua marca ocupa na cabeça das pessoas. Sem ele, cada post é um tiro no escuro. Com ele, cada imagem, vídeo e legenda reforça a mesma ideia. A R2 Creative existe para construir esse lugar.";
 
 function Word({ w, progress, range }: { w: string; progress: MotionValue<number>; range: [number, number] }) {
   const o = useTransform(progress, range, [0.14, 1]);
@@ -116,10 +99,10 @@ export function CreativeManifesto() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.45"] });
   const words = MANIFESTO.split(" ");
   return (
-    <section ref={ref} id="sobre" className="bg-[#0A1230] py-28 text-white md:py-44" aria-labelledby="c-sobre">
+    <section ref={ref} id="sobre" className="bg-[#185CFF] py-28 text-white md:py-44" aria-labelledby="c-sobre">
       <div className="container-r2 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-3">
-          <p className="eyebrow text-[#5688FF]">Sobre a R2 Creative</p>
+          <p className="eyebrow text-white/70">Sobre a R2 Creative</p>
           <h2 id="c-sobre" className="sr-only">
             Manifesto da R2 Creative
           </h2>
@@ -130,15 +113,15 @@ export function CreativeManifesto() {
               ? MANIFESTO
               : words.map((w, k) => <Word key={k} w={w} progress={scrollYProgress} range={[k / words.length, (k + 1) / words.length]} />)}
           </p>
-          <Reveal className="mt-16 grid gap-8 border-t border-white/15 pt-10 sm:grid-cols-3">
+          <Reveal className="mt-16 grid gap-8 border-t border-white/25 pt-10 sm:grid-cols-3">
             {[
               ["Especialidade", "Posicionamento de marca como ponto de partida, não como etapa."],
               ["Método", "Estratégia antes da estética. Toda decisão visual tem um porquê."],
               ["Entrega", "Sistemas de marca prontos para viver em qualquer canal."],
             ].map(([k, v]) => (
               <div key={k}>
-                <p className="font-display text-sm uppercase tracking-[0.2em] text-[#5688FF]">{k}</p>
-                <p className="mt-3 text-white/70">{v}</p>
+                <p className="font-display text-sm uppercase tracking-[0.2em] text-white">{k}</p>
+                <p className="mt-3 text-white/80">{v}</p>
               </div>
             ))}
           </Reveal>
@@ -159,11 +142,8 @@ export function CreativeServices() {
           <div className="md:col-span-8">
             <p className="eyebrow mb-6 text-accent">Serviços</p>
             <h2 id="c-serv" className="font-display text-[clamp(2.4rem,6vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em]">
-              <MaskText text="Do posicionamento à última peça." />
+              <MaskText text="Tudo começa no posicionamento." />
             </h2>
-          </div>
-          <div className="md:col-span-4 md:text-right">
-            <DemoNote>Apresentação ilustrativa até confirmação do escopo</DemoNote>
           </div>
         </div>
         <ul>
@@ -173,7 +153,7 @@ export function CreativeServices() {
               <h3 className="col-span-10 font-display text-[clamp(1.5rem,3.4vw,3rem)] font-semibold uppercase leading-none tracking-tight transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-accent md:col-span-6">
                 {s.title}
               </h3>
-              <p className="col-span-10 col-start-3 text-[#0A1230]/75 md:col-span-5 md:col-start-8">{s.text}</p>
+              <p className="col-span-10 col-start-3 text-[#0B1B4D]/75 md:col-span-5 md:col-start-8">{s.text}</p>
             </li>
           ))}
         </ul>
@@ -210,18 +190,50 @@ export function CreativeProcess() {
 /* ------------------------------------------------------------------ */
 export function CreativePortfolio() {
   return (
-    <section id="portfolio" className="py-28 md:py-40" aria-labelledby="c-port">
+    <section id="portfolio" className="bg-[#EEF3FF] py-28 md:py-40" aria-labelledby="c-port">
       <div className="container-r2">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <div>
+        <div className="mb-14 grid gap-8 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
             <p className="eyebrow mb-6 text-accent">Portfólio</p>
             <h2 id="c-port" className="font-display text-[clamp(2.4rem,6vw,5.6rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em]">
-              Projetos <span className="text-accent">selecionados</span>
+              Marcas que <span className="text-accent">posicionamos</span>
             </h2>
           </div>
-          <p className="max-w-sm text-muted">Abra cada projeto para ver objetivo, conceito criativo, imagens e entregas.</p>
+          <p className="text-[#0B1B4D]/70 md:col-span-4">
+            Perfis que a R2 Creative cuida ou já cuidou. A prévia mostra os posts mais recentes de cada marca, direto do Instagram.
+          </p>
         </div>
-        <PortfolioGrid brand="creative" layout="creative" categories={["Branding", "Identidade visual", "Campanha", "Fotografia publicitária", "Produção audiovisual", "Materiais gráficos"]} />
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {CREATIVE_INSTAGRAMS.map((c, k) => (
+            <Reveal key={c.handle} delay={(k % 4) * 0.06} className="h-full">
+              <li className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#185CFF]/15 bg-white shadow-[0_24px_50px_-30px_rgba(24,92,255,.45)]">
+                <div className="relative h-[420px] overflow-hidden bg-[#F5F7FF]">
+                  <iframe
+                    src={`https://www.instagram.com/${c.handle}/embed/`}
+                    title={`Prévia do Instagram de ${c.name}`}
+                    loading="lazy"
+                    scrolling="no"
+                    className="pointer-events-none absolute inset-0 h-[640px] w-full border-0"
+                  />
+                </div>
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#185CFF]/10 p-5">
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-sm font-semibold uppercase">{c.name}</p>
+                    <p className="truncate text-xs text-[#0B1B4D]/60">@{c.handle}</p>
+                  </div>
+                  <a
+                    href={`https://www.instagram.com/${c.handle}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-full bg-[#185CFF] px-4 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#5688FF]"
+                  >
+                    Ver Instagram
+                  </a>
+                </div>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -232,11 +244,11 @@ export function CreativePartners() {
   return (
     <section className="border-t border-line py-24 md:py-32" aria-labelledby="c-parc">
       <div className="container-r2">
-        <p className="eyebrow mb-6 text-accent">Marcas parceiras</p>
+        <p className="eyebrow mb-6 text-accent">Empresas parceiras</p>
         <h2 id="c-parc" className="mb-12 max-w-4xl font-display text-[clamp(2rem,4.8vw,4.4rem)] font-bold uppercase leading-[0.9] tracking-[-0.02em]">
-          <MaskText text="Boas ideias conectam grandes marcas." />
+          <MaskText text="Marcas que confiam no nosso olhar." />
         </h2>
-        <PartnerMarquee partners={PARTNERS_CREATIVE} speed={35} label="Marcas parceiras da R2 Creative (demonstrativas)" />
+        <PartnerMarquee partners={PARTNERS_CREATIVE} speed={35} label="Empresas parceiras da R2 Creative" />
       </div>
     </section>
   );

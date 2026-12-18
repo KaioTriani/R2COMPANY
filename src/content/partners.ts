@@ -8,6 +8,8 @@ export type Partner = {
   mark: "circle" | "square" | "triangle" | "bars" | "slash" | "ring" | "none";
   style: "wide" | "serif" | "mono" | "heavy" | "light";
   logo?: string;
+  /** Empresa real (sem logo): mostra só o nome, sem selo de demonstrativo. */
+  real?: boolean;
 };
 
 /** Empresas e times atendidos pela R2 Company (mesmos escudos da Sports). */
@@ -28,14 +30,46 @@ export const PARTNERS_SPORTS: Partner[] = [
   { name: "Autocup", mark: "none", style: "wide", logo: "/partners/times/time-12.webp" },
 ];
 
+/** Empresas atendidas pela R2 Creative (só os nomes, na fonte da marca). */
 export const PARTNERS_CREATIVE: Partner[] = [
-  { name: "Atelier Norte", mark: "none", style: "serif" },
-  { name: "Casa Cromia", mark: "square", style: "heavy" },
-  { name: "Grupo Lume", mark: "circle", style: "wide" },
-  { name: "Verde Campo", mark: "triangle", style: "light" },
-  { name: "Revista Ponto", mark: "none", style: "serif" },
-  { name: "Maré Arquitetura", mark: "slash", style: "mono" },
-  { name: "Brisa Cosméticos", mark: "ring", style: "light" },
+  { name: "Sea Offices", mark: "none", style: "heavy", real: true },
+  { name: "Líder Imobiliária", mark: "none", style: "heavy", real: true },
+  { name: "Vivari Coworking", mark: "none", style: "heavy", real: true },
+  { name: "Oficina Auto Stilo", mark: "none", style: "heavy", real: true },
+  { name: "Demelo Advocacia", mark: "none", style: "heavy", real: true },
+  { name: "Meridiano Engenharia", mark: "none", style: "heavy", real: true },
+  { name: "HL Advocacia", mark: "none", style: "heavy", real: true },
+  { name: "TV Cabo Branco", mark: "none", style: "heavy", real: true },
+  { name: "Sebrae Paraíba", mark: "none", style: "heavy", real: true },
+  { name: "SLC Barbearia", mark: "none", style: "heavy", real: true },
+  { name: "TV Paraíba", mark: "none", style: "heavy", real: true },
+  { name: "Eduskills", mark: "none", style: "heavy", real: true },
+  { name: "Jhon Auto Center", mark: "none", style: "heavy", real: true },
+  { name: "Léo Madeiras", mark: "none", style: "heavy", real: true },
+  { name: "Pulmonar Diagnósticos", mark: "none", style: "heavy", real: true },
+  { name: "Eduarda Oliveira Corretora", mark: "none", style: "heavy", real: true },
 ];
 
-export const PARTNERS_COMPANY: Partner[] = PARTNERS_SPORTS;
+/** Todas as empresas atendidas pela R2 Company: times + empresas (logos em /public/partners). */
+export const PARTNERS_COMPANY: Partner[] = [
+  ...PARTNERS_SPORTS,
+  { name: "Vivari Saúde e Bem-Estar", mark: "none", style: "wide", logo: "/partners/empresas/empresa-13.webp" },
+  { name: "Meridiano Engenharia", mark: "none", style: "wide", logo: "/partners/empresas/empresa-14.webp" },
+  { name: "Demelo Advocacia", mark: "none", style: "wide", logo: "/partners/empresas/empresa-15.webp" },
+  { name: "Sea Offices", mark: "none", style: "wide", logo: "/partners/empresas/empresa-16.webp" },
+  { name: "ZionHub", mark: "none", style: "wide", logo: "/partners/empresas/empresa-17.webp" },
+  { name: "TV Cabo Branco e TV Paraíba", mark: "none", style: "wide", logo: "/partners/empresas/empresa-18.webp" },
+  { name: "Sara Raquel Assessoria e Cerimonial", mark: "none", style: "wide", logo: "/partners/empresas/empresa-19.webp" },
+  { name: "Grupo New", mark: "none", style: "wide", logo: "/partners/empresas/empresa-20.webp" },
+  { name: "Jhon Auto Center", mark: "none", style: "wide", logo: "/partners/empresas/empresa-21.webp" },
+  { name: "Unipê", mark: "none", style: "wide", logo: "/partners/empresas/empresa-22.webp" },
+  { name: "Sebrae", mark: "none", style: "wide", logo: "/partners/empresas/empresa-23.webp" },
+  { name: "Pulmonar Clínica e Diagnóstico", mark: "none", style: "wide", logo: "/partners/empresas/empresa-24.webp" },
+  { name: "Eduskills", mark: "none", style: "wide", logo: "/partners/empresas/empresa-25.webp" },
+  { name: "Eduarda Oliveira Corretora", mark: "none", style: "wide", logo: "/partners/empresas/empresa-26.webp" },
+  { name: "The Hub Virtual Reality", mark: "none", style: "wide", logo: "/partners/empresas/empresa-27.webp" },
+  { name: "Helder Loureiro Advocacia", mark: "none", style: "wide", logo: "/partners/empresas/empresa-28.webp" },
+  { name: "SLC Barbearia", mark: "none", style: "wide", logo: "/partners/empresas/empresa-29.webp" },
+  { name: "Léo Madeiras", mark: "none", style: "wide", logo: "/partners/empresas/empresa-30.webp" },
+  { name: "Lubrificar", mark: "none", style: "wide", logo: "/partners/empresas/empresa-31.webp" },
+];

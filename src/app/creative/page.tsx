@@ -10,10 +10,10 @@ export const metadata: Metadata = {
     "R2 Creative: estratégia de marca, posicionamento, identidade visual, campanhas e direção de arte para empresas que querem ser lembradas. Uma empresa do grupo R2 Company.",
   alternates: { canonical: "/creative" },
   openGraph: {
-    title: "R2 Creative · Criatividade que constrói marcas.",
+    title: "R2 Creative · Posicionando você e sua marca no digital.",
     description: "Posicionamento de marca, estratégia e comunicação. Uma empresa do grupo R2 Company.",
     url: "/creative",
-    images: [{ url: "https://images.unsplash.com/photo-1767130298927-2df12c33e5d6?auto=format&fit=crop&w=1200&h=630&q=75", width: 1200, height: 630, alt: "Estúdio fotográfico" }],
+    images: [{ url: "/partners/empresas/empresa-16.webp", alt: "R2 Creative" }],
   },
 };
 
