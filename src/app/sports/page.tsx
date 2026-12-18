@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "R2 Sports · O esporte é o palco. As marcas são as protagonistas.",
     description: "Marketing esportivo, produção e experiências. Uma empresa do grupo R2 Company.",
     url: "/sports",
-    images: [{ url: "/media/sports-r2/video-sub17.webp", width: 1280, height: 720, alt: "Bastidores Sub-17, Confiança vs VF4" }],
+    images: [{ url: "/og-r2.jpg", width: 1200, height: 630, alt: "R2 Company" }],
   },
 };
 

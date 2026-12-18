@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     siteName: "R2 Company",
     title: "R2 Company · Uma nova companhia. Diferentes mercados. Uma só identidade.",
     description: SITE.description,
-    images: [{ url: "https://images.unsplash.com/photo-1612544409025-e1f6a56c1152?auto=format&fit=crop&w=1200&h=630&q=75", width: 1200, height: 630, alt: "Set de produção audiovisual" }],
+    images: [{ url: "/og-r2.jpg", width: 1200, height: 630, alt: "R2 Company" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og-r2.jpg"] },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };

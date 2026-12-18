@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Contato",
   description: "Central de contato da R2 Company. Fale com a R2 Wedding, a R2 Sports ou a R2 Creative por WhatsApp, Instagram, e-mail ou formulário.",
   alternates: { canonical: "/contato" },
-  openGraph: { title: "Contato · R2 Company", url: "/contato" },
+  openGraph: { title: "Contato · R2 Company", url: "/contato", images: [{ url: "/og-r2.jpg", width: 1200, height: 630, alt: "R2 Company" }] },
 };
 
 const contactJsonLd = {

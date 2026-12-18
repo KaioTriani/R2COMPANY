@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "R2 Wedding · Histórias reais. Emoções eternas.",
     description: "Fotografia e storymaker para casamentos. Uma empresa do grupo R2 Company.",
     url: "/wedding",
-    images: [{ url: "/media/wedding-r2/cerimonia-01.webp", width: 1600, height: 1067, alt: "Noivos se beijando no altar" }],
+    images: [{ url: "/og-r2.jpg", width: 1200, height: 630, alt: "R2 Company" }],
   },
 };
 

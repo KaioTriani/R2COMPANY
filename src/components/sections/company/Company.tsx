@@ -1,45 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { MEDIA } from "@/content/media";
-import { ACCENT_ON_DARK, BRANDS, SUB_BRANDS } from "@/content/site";
+import { ACCENT_ON_DARK, BRANDS } from "@/content/site";
 import { Logo } from "@/components/brand/Logo";
-import { ImageReveal, MaskText, Parallax, Reveal } from "@/components/motion/Reveal";
+import { MaskText, Reveal } from "@/components/motion/Reveal";
 import { TLink } from "@/components/motion/Transition";
-import { Img, useLoaded } from "@/components/ui/primitives";
-
-export function CompanyHero() {
-  const loaded = useLoaded();
-  return (
-    <section className="relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44" aria-labelledby="co-hero">
-      <div className="container-r2">
-        <p className="eyebrow mb-8 text-accent">A R2 Company</p>
-        {loaded ? (
-          <h1 id="co-hero" className="font-display text-[clamp(2.6rem,8vw,8.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.035em]">
-            <MaskText text="Mais do que empresas." animateOnMount delay={0.2} className="block" />
-            <MaskText text="Um ecossistema criativo." animateOnMount delay={0.35} className="block text-accent" />
-          </h1>
-        ) : (
-          <h1 className="invisible text-[clamp(2.6rem,8vw,8.4rem)]">Mais do que empresas. Um ecossistema criativo.</h1>
-        )}
-        <div className="mt-12 grid gap-10 md:grid-cols-12">
-          <Reveal className="md:col-span-6 md:col-start-7" delay={0.5}>
-            <p className="text-xl leading-relaxed text-muted">
-              A R2 Company nasce da união de especialidades que compartilham uma mesma visão: transformar ideias em experiências e marcas em
-              referências. Através de operações especializadas, conectamos criatividade, produção e estratégia em projetos que geram conexões reais.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-      <ImageReveal className="mt-16 aspect-[21/9] w-full md:mt-24" delay={0.3}>
-        <Parallax speed={0.1} className="absolute inset-0">
-          <Img src={MEDIA.production.crewSky.src} alt={MEDIA.production.crewSky.alt} fill priority sizes="100vw" />
-        </Parallax>
-      </ImageReveal>
-    </section>
-  );
-}
+import { useLoaded } from "@/components/ui/primitives";
 
 const FRONTS = [
   { b: "creative" as const, handle: "@r2.creativee", lead: "Posicionando você e sua marca no digital.", d: "Estratégia de conteúdo, fotografia, vídeo, design e gestão de redes sociais para empresas e instituições que querem crescer com consistência." },
@@ -48,111 +13,54 @@ const FRONTS = [
 ];
 
 export function CompanyHistory() {
+  const loaded = useLoaded();
   return (
-    <section id="sobre" className="py-24 md:py-36" aria-labelledby="co-hist">
-      <div className="container-r2 grid gap-14 md:grid-cols-12">
-        <div className="md:col-span-4">
-          <div className="md:sticky md:top-32">
-            <p className="eyebrow mb-6 text-accent">Sobre nós</p>
-            <h2 id="co-hist" className="font-display text-[clamp(2rem,4vw,3.6rem)] font-semibold uppercase leading-[0.92]">
-              Toda história merece ser bem contada
-            </h2>
-          </div>
-        </div>
-        <div className="md:col-span-7 md:col-start-6">
-          <Reveal className="space-y-6 text-lg leading-relaxed text-muted md:text-xl">
-            <p className="text-fg">
+    <section id="sobre" className="pb-20 pt-36 md:pb-28 md:pt-44" aria-labelledby="co-hist">
+      <div className="container-r2">
+        <p className="eyebrow mb-8 text-accent">Sobre nós</p>
+        {loaded ? (
+          <h1 id="co-hist" className="max-w-5xl font-display text-[clamp(2.4rem,6.4vw,6.4rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em]">
+            <MaskText text="Toda história merece" animateOnMount delay={0.2} className="block" />
+            <MaskText text="ser bem contada." animateOnMount delay={0.35} className="block text-accent" />
+          </h1>
+        ) : (
+          <h1 className="invisible text-[clamp(2.4rem,6.4vw,6.4rem)]">Toda história merece ser bem contada.</h1>
+        )}
+        <div className="mt-14 grid gap-10 border-t border-line pt-12 md:mt-20 md:grid-cols-12 md:gap-16">
+          <Reveal className="md:col-span-5">
+            <p className="text-[clamp(1.25rem,1.9vw,1.6rem)] leading-snug">
               Há 6 anos, a gente começou com uma ideia simples: toda marca, projeto ou momento importante tem uma história que merece ser bem contada. O
               nosso trabalho é garantir que ela chegue às pessoas certas, do jeito certo.
             </p>
+          </Reveal>
+          <Reveal className="space-y-6 text-lg leading-relaxed text-muted md:col-span-6 md:col-start-7" delay={0.1}>
             <p>
               Sediada em João Pessoa (PB), a R2 Company entrega soluções em comunicação, estratégia e imagem. A gente não acredita em fórmula pronta nem
               em post só para cumprir tabela. Primeiro entendemos quem você é, o seu público e o seu objetivo. Só depois ligamos a câmera, abrimos o
               design e colocamos a estratégia para rodar.
             </p>
-            <p>Como atendemos universos muito diferentes, organizamos nossa atuação em três frentes especializadas:</p>
+            <p>Como atendemos universos muito diferentes, organizamos nossa atuação em três frentes especializadas.</p>
           </Reveal>
-          <ul className="mt-12 space-y-4">
-            {FRONTS.map((f, k) => (
-              <Reveal key={f.b} delay={k * 0.08}>
-                <li className="rounded-2xl border border-line bg-surface/60 p-6 md:p-8">
-                  <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-                    <Logo brand={f.b} variant="h" className="h-7 md:h-8" color={ACCENT_ON_DARK[f.b]} />
-                    <span className="font-display text-xs uppercase tracking-[0.2em]" style={{ color: ACCENT_ON_DARK[f.b] }}>
-                      {f.handle}
-                    </span>
-                  </div>
-                  <p className="font-display text-lg font-semibold uppercase leading-snug md:text-xl">{f.lead}</p>
-                  <p className="mt-3 leading-relaxed text-muted">{f.d}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* estrutura do grupo: rolagem horizontal guiada pelo scroll */
-export function CompanyStructure() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-66.666%"]);
-  const panels = SUB_BRANDS.map((s) => ({
-    s,
-    img: s === "weeding" ? MEDIA.wedding.vineyard : s === "sports" ? MEDIA.sports.nightMatch : MEDIA.studio.photoSet,
-    bg: s === "weeding" ? "#08225F" : s === "sports" ? "#05070C" : "#0A1230",
-    what:
-      s === "weeding"
-        ? "Fotografia e storymaker para casamentos. Equipe e linguagem dedicadas ao dia mais importante de cada casal."
-        : s === "sports"
-          ? "Marketing esportivo. Estratégia, produção e ativação para marcas, atletas, clubes e eventos."
-          : "Posicionamento de marca. Estratégia, identidade e comunicação para empresas que querem ser referência.",
-    connects:
-      s === "weeding" ? "Leva sensibilidade audiovisual para eventos e filmes de marca do grupo." : s === "sports" ? "Leva energia e conteúdo em tempo real para campanhas e ativações." : "Leva estratégia e direção de arte para os projetos das outras operações.",
-  }));
-
-  const Panel = ({ p }: { p: (typeof panels)[number] }) => (
-    <div className="relative flex h-full w-full shrink-0 items-end overflow-hidden md:w-screen" style={{ background: p.bg }}>
-      <div className="absolute inset-0 opacity-50">
-        <Img src={p.img.src} alt={p.img.alt} fill sizes="100vw" />
-      </div>
-      <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${p.bg} 15%, transparent 80%)` }} />
-      <div className="container-r2 relative grid gap-8 pb-16 pt-40 text-white md:grid-cols-12 md:pb-24">
-        <div className="md:col-span-6">
-          <Logo brand={p.s} variant="h" className="h-10 md:h-14" color={ACCENT_ON_DARK[p.s]} />
-          <p className="mt-6 max-w-lg text-xl leading-relaxed text-white/80">{p.what}</p>
-        </div>
-        <div className="md:col-span-5 md:col-start-8">
-          <p className="eyebrow mb-3 text-white/50">Como se conecta ao grupo</p>
-          <p className="text-lg text-white/80">{p.connects}</p>
-          <TLink href={BRANDS[p.s].href} className="mt-8 inline-flex items-center gap-3 rounded-full px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.18em]" style={{ background: ACCENT_ON_DARK[p.s], color: p.s === "creative" ? "#fff" : "#05070C" }}>
-            Entrar na {BRANDS[p.s].short} →
-          </TLink>
-        </div>
-      </div>
-    </div>
-  );
-
-  return (
-    <section ref={ref} className={`relative ${reduce ? "" : "md:h-[300vh]"}`} aria-labelledby="co-est">
-      <h2 id="co-est" className="sr-only">
-        Estrutura do grupo
-      </h2>
-      <div className={`${reduce ? "" : "md:sticky md:top-0 md:h-[100svh]"} overflow-hidden`}>
-        <div className="pointer-events-none absolute left-0 right-0 top-24 z-10 container-r2 flex items-center justify-between text-white md:top-28">
-          <p className="eyebrow">Estrutura do grupo</p>
-          <p className="eyebrow text-white/50">R2 Company → 3 operações</p>
-        </div>
-        <motion.div style={reduce ? undefined : { x }} className="flex h-full flex-col md:w-[300vw] md:flex-row">
-          {panels.map((p) => (
-            <div key={p.s} className="min-h-[80svh] md:h-full md:min-h-0">
-              <Panel p={p} />
-            </div>
+        <ul className="mt-16 grid gap-5 md:grid-cols-3">
+          {FRONTS.map((f, k) => (
+            <Reveal key={f.b} delay={k * 0.08} className="h-full">
+              <li className="flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-7 md:p-8">
+                <Logo brand={f.b} variant="h" className="h-8 self-start md:h-9" color={ACCENT_ON_DARK[f.b]} />
+                <p className="mt-8 font-display text-xl font-semibold uppercase leading-tight">{f.lead}</p>
+                <p className="mt-4 leading-relaxed text-muted">{f.d}</p>
+                <div className="mt-auto flex items-center justify-between gap-4 pt-8">
+                  <span className="font-display text-xs uppercase tracking-[0.2em]" style={{ color: ACCENT_ON_DARK[f.b] }}>
+                    {f.handle}
+                  </span>
+                  <TLink href={BRANDS[f.b].href} className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-fg/80 transition-colors hover:text-fg">
+                    Entrar →
+                  </TLink>
+                </div>
+              </li>
+            </Reveal>
           ))}
-        </motion.div>
+        </ul>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "R2 Creative · Posicionando você e sua marca no digital.",
     description: "Posicionamento de marca, estratégia e comunicação. Uma empresa do grupo R2 Company.",
     url: "/creative",
-    images: [{ url: "/partners/empresas/empresa-16.webp", alt: "R2 Creative" }],
+    images: [{ url: "/og-r2.jpg", width: 1200, height: 630, alt: "R2 Company" }],
   },
 };
 
