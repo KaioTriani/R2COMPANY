@@ -65,12 +65,27 @@ export function SportsHero() {
       <div className="absolute inset-0 bg-[linear-gradient(105deg,#05070C_10%,transparent_60%)]" />
       <div aria-hidden className="absolute inset-0 bg-white transition-opacity duration-75" style={{ opacity: flash ? 0.12 : 0 }} />
       {/* faixas diagonais */}
-      <motion.div aria-hidden initial={{ x: "120%" }} animate={loaded ? { x: "0%" } : {}} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.2 }} className="absolute -right-24 top-[18%] h-10 w-[42%] -skew-x-[24deg] bg-[#C1FF72] md:h-16" />
-      <motion.div aria-hidden initial={{ x: "120%" }} animate={loaded ? { x: "0%" } : {}} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.32 }} className="absolute -right-24 top-[calc(18%+52px)] h-3 w-[30%] -skew-x-[24deg] bg-[#FF6200] md:top-[calc(18%+76px)] md:h-4" />
+      <motion.div
+        initial={{ x: "120%" }}
+        animate={loaded ? { x: "0%" } : {}}
+        transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
+        className="absolute -right-24 top-[16%] z-10 hidden w-[44%] -skew-x-[24deg] bg-[#FF6200] py-4 pl-16 pr-32 shadow-[0_30px_60px_-25px_rgba(255,98,0,.7)] sm:block md:py-5"
+      >
+        <div className="flex skew-x-[24deg] items-center justify-end gap-5 text-white">
+          <span className="font-display text-[10px] font-semibold uppercase leading-tight tracking-[0.28em] md:text-xs">
+            Parceiro
+            <br />
+            oficial
+          </span>
+          <span aria-hidden className="h-10 w-px bg-white/50" />
+          <img src="/partners/banlek.png" alt="Banlek" className="h-9 w-auto md:h-12" />
+        </div>
+      </motion.div>
+      <motion.div aria-hidden initial={{ x: "120%" }} animate={loaded ? { x: "0%" } : {}} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.32 }} className="absolute -right-24 top-[calc(16%+92px)] hidden h-3 w-[30%] -skew-x-[24deg] bg-white sm:block md:top-[calc(16%+108px)] md:h-4" />
 
       <div className="container-r2 relative z-10 mt-auto pb-14 pt-32 md:pb-20">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={loaded ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.8, delay: 0.3 }} className="mb-8 flex items-center gap-4">
-          <Logo brand="sports" variant="h" className="h-8 md:h-10" color="#C1FF72" />
+          <Logo brand="sports" variant="h" className="h-8 md:h-10" color="#FF6200" />
           <span className="font-display text-[10px] uppercase tracking-[0.3em] text-white/60">
             Cut {String(i + 1).padStart(2, "0")}/{String(CUTS.length).padStart(2, "0")}
           </span>
@@ -78,8 +93,8 @@ export function SportsHero() {
         {loaded ? (
           <h1 id="s-hero" className="max-w-6xl font-display text-[clamp(2.4rem,7.2vw,7.6rem)] font-black uppercase italic leading-[0.86] tracking-[-0.03em]">
             <MaskText text="O esporte é o palco." animateOnMount delay={0.45} stagger={0.05} className="block" />
-            <MaskText text="As marcas são as" animateOnMount delay={0.6} stagger={0.05} className="block text-[#C1FF72]" />
-            <MaskText text="protagonistas." animateOnMount delay={0.75} stagger={0.05} className="block text-[#C1FF72]" />
+            <MaskText text="As marcas são as" animateOnMount delay={0.6} stagger={0.05} className="block text-[#FF6200]" />
+            <MaskText text="protagonistas." animateOnMount delay={0.75} stagger={0.05} className="block text-[#FF6200]" />
           </h1>
         ) : (
           <h1 className="invisible text-[clamp(2.4rem,7.2vw,7.6rem)]">O esporte é o palco. As marcas são as protagonistas.</h1>
@@ -137,7 +152,7 @@ export function SportsAbout() {
           </div>
         </Reveal>
       </div>
-      <motion.p aria-hidden style={{ x: x2 }} className="whitespace-nowrap font-display text-[clamp(4rem,14vw,13rem)] font-black uppercase italic leading-none text-[#FF6200]/80">
+      <motion.p aria-hidden style={{ x: x2 }} className="whitespace-nowrap font-display text-[clamp(4rem,14vw,13rem)] font-black uppercase italic leading-none text-white/15">
         Marcas no jogo · Marcas no jogo
       </motion.p>
     </section>
@@ -164,14 +179,14 @@ export function SportsServices() {
                   <Img src={s.image.src} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="scale-110 transition-transform duration-[2s] group-hover:scale-100" />
                   <div className="absolute inset-0 bg-[#05070C]/70" />
                 </div>
-                <span className="relative font-display text-[clamp(3rem,5vw,4.5rem)] font-black italic leading-none text-accent/90 transition-colors group-hover:text-[#FF6200]">
+                <span className="relative font-display text-[clamp(3rem,5vw,4.5rem)] font-black italic leading-none text-accent/90 transition-colors group-hover:text-white">
                   {String(k + 1).padStart(2, "0")}
                 </span>
                 <div className="relative mt-auto">
                   <h3 className={`font-display font-bold uppercase leading-tight ${k === 0 ? "text-3xl" : "text-xl"}`}>{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted group-hover:text-white/80">{s.text}</p>
                 </div>
-                <span aria-hidden className="absolute right-0 top-0 h-10 w-10 bg-accent [clip-path:polygon(100%_0,0_0,100%_100%)] transition-colors group-hover:bg-[#FF6200]" />
+                <span aria-hidden className="absolute right-0 top-0 h-10 w-10 bg-accent [clip-path:polygon(100%_0,0_0,100%_100%)] transition-colors group-hover:bg-white" />
               </li>
             </Reveal>
           ))}
@@ -226,7 +241,7 @@ export function SportsPartners() {
 /* ------------------------------------------------------------------ */
 export function SportsTicker() {
   return (
-    <div className="-rotate-2 bg-[#C1FF72] py-4 text-[#05070C] text-[clamp(1.6rem,4vw,3rem)] [--accent:#FF6200]">
+    <div className="-rotate-2 bg-[#FF6200] py-4 text-[#05070C] text-[clamp(1.6rem,4vw,3rem)] [--accent:#ffffff]">
       <TypeMarquee words={["Matchday", "Ativação", "Atletas", "Patrocínio", "Conteúdo ao vivo", "Bastidores"]} speed={25} />
     </div>
   );

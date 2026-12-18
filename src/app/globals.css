@@ -38,11 +38,11 @@
   --surface: #0c1120;
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.6);
-  --accent: #c1ff72;
-  --accent-2: #ff6200;
+  --accent: #ff6200;
+  --accent-2: #ffffff;
   --accent-3: #185cff;
   --on-accent: #05070c;
-  --line: rgba(193, 255, 114, 0.16);
+  --line: rgba(255, 98, 0, 0.2);
   --grain-opacity: 0.08;
 }
 
@@ -75,7 +75,7 @@
   --color-r2-blue-3: #5688ff;
   --color-gold: #c99a5b;
   --color-navy: #08225f;
-  --color-lime: #c1ff72;
+  --color-lime: #ff6200;
   --color-orange: #ff6200;
 
   --font-display: var(--font-tektur), "Tektur", system-ui, sans-serif;

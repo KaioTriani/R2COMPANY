@@ -19,7 +19,7 @@ const BRAND_FILTERS = [
 ] as const;
 type BrandFilter = (typeof BRAND_FILTERS)[number]["id"];
 
-const BRAND_TAG: Record<SubBrandId, string> = { weeding: "#C99A5B", sports: "#C1FF72", creative: "#5688FF" };
+const BRAND_TAG: Record<SubBrandId, string> = { weeding: "#C99A5B", sports: "#FF6200", creative: "#5688FF" };
 
 /* ------------------------------------------------------------------ */
 /* Grade editorial de eventos                                          */

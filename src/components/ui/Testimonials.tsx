@@ -7,7 +7,7 @@ import { BRANDS } from "@/content/site";
 import { Logo } from "@/components/brand/Logo";
 import { DemoNote } from "./primitives";
 
-const BRAND_DOT: Record<string, string> = { weeding: "#C99A5B", sports: "#C1FF72", creative: "#5688FF" };
+const BRAND_DOT: Record<string, string> = { weeding: "#C99A5B", sports: "#FF6200", creative: "#5688FF" };
 
 /** Carrossel de depoimentos demonstrativos com autoplay pausável. */
 export function TestimonialCarousel({ items = TESTIMONIALS }: { items?: Testimonial[] }) {

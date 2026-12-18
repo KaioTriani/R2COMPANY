@@ -75,9 +75,9 @@ export const BRANDS: Record<BrandId, Brand> = {
     descriptor: "Marketing esportivo",
     tagline: "Marcas que vivem o esporte.",
     summary: "Marketing esportivo, produção e experiências que conectam marcas ao universo do esporte.",
-    colors: { primary: "#185CFF", secondary: "#C1FF72", tertiary: "#FF6200" },
-    theme: { bg: "#05070C", surface: "#0C1120", fg: "#FFFFFF", muted: "rgba(255,255,255,.6)", accent: "#C1FF72", accent2: "#FF6200", line: "rgba(193,255,114,.16)" },
-    logo: { stack: "/brand/sports-stack.png", horizontal: "/brand/sports-h.png", ratioStack: 997 / 961, ratioH: 1304 / 320 },
+    colors: { primary: "#FF6200", secondary: "#FFFFFF", tertiary: "#05070C" },
+    theme: { bg: "#05070C", surface: "#0C1120", fg: "#FFFFFF", muted: "rgba(255,255,255,.6)", accent: "#FF6200", accent2: "#FF6200", line: "rgba(193,255,114,.16)" },
+    logo: { stack: "/brand/sports-stack.png", horizontal: "/brand/sports-h.png", ratioStack: 997 / 961, ratioH: 1461 / 320 },
     cover: "/media/sports-r2/sports-04.webp",
   },
   creative: {
@@ -119,13 +119,13 @@ export const NAV = [
 export const LOGO_COLOR: Record<BrandId, string> = {
   company: "#FFFFFF",
   weeding: "#C99A5B",
-  sports: "#C1FF72",
+  sports: "#FF6200",
   creative: "#185CFF",
 };
 /** Cor de destaque de cada submarca quando aparece sobre fundo escuro. */
 export const ACCENT_ON_DARK: Record<BrandId, string> = {
   company: "#185CFF",
   weeding: "#C99A5B",
-  sports: "#C1FF72",
+  sports: "#FF6200",
   creative: "#5688FF",
 };

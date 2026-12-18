@@ -26,7 +26,7 @@ export const usePageTransition = () => useContext(TransitionCtx);
 const CURTAIN: Record<BrandId, string[]> = {
   company: ["#185CFF", "#04060D", "#04060D", "#04060D", "#3154BA"],
   weeding: ["#C99A5B", "#08225F", "#061A4A", "#08225F", "#C99A5B"],
-  sports: ["#C1FF72", "#05070C", "#05070C", "#05070C", "#FF6200"],
+  sports: ["#FF6200", "#05070C", "#05070C", "#05070C", "#FF6200"],
   creative: ["#185CFF", "#F4F5F8", "#F4F5F8", "#F4F5F8", "#5688FF"],
 };
 
@@ -117,7 +117,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   );
 
   const palette = CURTAIN[target];
-  const logoColor = target === "creative" ? "#185CFF" : target === "sports" ? "#C1FF72" : target === "weeding" ? "#C99A5B" : "#FFFFFF";
+  const logoColor = target === "creative" ? "#185CFF" : target === "sports" ? "#FF6200" : target === "weeding" ? "#C99A5B" : "#FFFFFF";
 
   return (
     <TransitionCtx.Provider value={{ navigate, busy }}>
