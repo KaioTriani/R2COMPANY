@@ -48,7 +48,7 @@ export default function Home() {
       <section className="py-24 md:py-32" aria-labelledby="parc-title">
         <div className="container-r2">
           <SectionHead index="04" eyebrow="Marcas e parceiros" title={<span id="parc-title">Conexões que constroem grandes projetos.</span>} className="mb-12" />
-          <PartnerMarquee partners={PARTNERS_COMPANY} label="Marcas parceiras da R2 Company (demonstrativas)" />
+          <PartnerMarquee partners={PARTNERS_COMPANY} label="Empresas atendidas pela R2 Company" />
         </div>
       </section>
 

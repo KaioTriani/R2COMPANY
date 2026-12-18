@@ -10,16 +10,7 @@ export type Partner = {
   logo?: string;
 };
 
-export const PARTNERS_COMPANY: Partner[] = [
-  { name: "Lume", mark: "circle", style: "heavy" },
-  { name: "Atelier Norte", mark: "none", style: "serif" },
-  { name: "Pulso", mark: "bars", style: "wide" },
-  { name: "Verde Campo", mark: "triangle", style: "light" },
-  { name: "Casa Cromia", mark: "square", style: "mono" },
-  { name: "Atlântico", mark: "ring", style: "heavy" },
-  { name: "Revista Ponto", mark: "none", style: "serif" },
-  { name: "Orla Hotéis", mark: "slash", style: "wide" },
-];
+/** Empresas e times atendidos pela R2 Company (mesmos escudos da Sports). */
 
 /** Times e parceiros reais da R2 Sports (escudos em /public/partners/times). */
 export const PARTNERS_SPORTS: Partner[] = [
@@ -46,3 +37,5 @@ export const PARTNERS_CREATIVE: Partner[] = [
   { name: "Maré Arquitetura", mark: "slash", style: "mono" },
   { name: "Brisa Cosméticos", mark: "ring", style: "light" },
 ];
+
+export const PARTNERS_COMPANY: Partner[] = PARTNERS_SPORTS;
