@@ -74,9 +74,9 @@ export function Ecosystem() {
                   aria-label={`Conhecer a ${BRANDS[b].name}: ${BRANDS[b].descriptor}`}
                 >
                   <Img src={e.image.src} alt={e.image.alt} fill sizes="(max-width: 1024px) 100vw, 60vw" className="transition-transform duration-[1.8s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
-                  <div className={`absolute inset-0 transition-colors duration-700 ${isActive ? "bg-black/35" : "bg-black/65"}`} />
+                  <div className={`absolute inset-0 transition-colors duration-700 ${isActive ? "bg-black/35" : "bg-black/30 lg:bg-black/65"}`} />
                   <div
-                    className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                    className="absolute inset-0 opacity-100 transition-opacity duration-700 group-hover:opacity-100 lg:opacity-0"
                     style={{ background: `linear-gradient(to top, ${b === "weeding" ? "#08225F" : b === "sports" ? "#05070C" : "#0A1230"} 0%, transparent 65%)` }}
                   />
                   <div className="relative flex items-start justify-between p-6 md:p-8">
@@ -257,7 +257,7 @@ export function FinalCTA({
   const reduce = useReducedMotion();
   return (
     <section ref={ref} className="relative overflow-hidden bg-bg py-6" aria-labelledby="cta-title">
-      <motion.div style={reduce ? undefined : { scale, borderRadius: radius }} className="relative mx-auto flex min-h-[90svh] items-center overflow-hidden">
+      <motion.div style={reduce ? undefined : { scale, borderRadius: radius }} className="relative mx-auto flex min-h-[72svh] items-center overflow-hidden md:min-h-[90svh]">
         <Img src={image.src} alt={image.alt} fill sizes="100vw" quality={75} />
         <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--bg)_72%,transparent)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-[var(--bg)]/60" />

@@ -238,3 +238,32 @@ html.has-cursor * {
 html[data-loaded] .preloader {
   display: none;
 }
+
+/* Carrossel com deslize no celular (vira grade a partir do md/sm) */
+.swipe-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  margin-inline: calc(-1 * clamp(1.25rem, 4vw, 3.5rem));
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-row > .swipe-item { flex: 0 0 84%; scroll-snap-align: start; }
+@media (min-width: 640px) {
+  .swipe-row.sm\:grid { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .swipe-row.sm\:grid > .swipe-item { flex: initial; }
+}
+@media (min-width: 768px) {
+  .swipe-row.md\:grid { display: grid; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .swipe-row.md\:grid > .swipe-item { flex: initial; }
+}
+/* toque: feedback rápido em botões e links */
+@media (hover: none) {
+  a, button { -webkit-tap-highlight-color: transparent; }
+}
+
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }

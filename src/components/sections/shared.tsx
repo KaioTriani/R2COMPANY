@@ -27,8 +27,8 @@ const BRAND_TAG: Record<SubBrandId, string> = { weeding: "#C99A5B", sports: "#FF
 const SIZE: Record<EventItem["size"], string> = {
   xl: "md:col-span-7 md:row-span-2 aspect-[4/5] md:aspect-auto",
   tall: "md:col-span-5 md:row-span-2 aspect-[4/5] md:aspect-auto",
-  wide: "md:col-span-7 aspect-[16/10] md:aspect-auto",
-  sm: "md:col-span-5 aspect-[16/10] md:aspect-auto",
+  wide: "md:col-span-7 aspect-[4/5] md:aspect-auto",
+  sm: "md:col-span-5 aspect-[4/5] md:aspect-auto",
 };
 
 export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial?: BrandFilter }) {
@@ -46,7 +46,11 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
         <p className="font-display text-xs uppercase tracking-[0.2em] text-muted">{filter === "creative" ? `${limit ? 3 : CREATIVE_INSTAGRAMS.length} marcas atendidas` : `${list.length} registros · datas ilustrativas`}</p>
       </div>
       {filter !== "creative" && (
-      <motion.ul layout className="grid grid-cols-1 gap-4 md:grid-flow-dense md:grid-cols-12 md:auto-rows-[260px] lg:auto-rows-[300px]">
+        <>
+        <p aria-hidden className="mb-4 flex items-center gap-2 font-display text-[10px] uppercase tracking-[0.25em] text-muted md:hidden">
+        Arraste para o lado <span className="inline-block animate-[nudge_1.6s_ease-in-out_infinite]">→</span>
+      </p>
+      <motion.ul layout className="swipe-row gap-4 md:grid md:grid-flow-dense md:grid-cols-12 md:auto-rows-[260px] lg:auto-rows-[300px]">
         <AnimatePresence mode="popLayout">
           {list.map((e, i) => (
             <motion.li
@@ -56,7 +60,7 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: i * 0.04 }}
-              className={`group relative overflow-hidden rounded-2xl bg-surface ${SIZE[e.size]}`}
+              className={`swipe-item group relative overflow-hidden rounded-2xl bg-surface ${SIZE[e.size]}`}
             >
               <button onClick={() => setOpen(e)} className="absolute inset-0 z-10 text-left" data-cursor="view" data-cursor-label="Abrir" aria-label={`Abrir evento ${e.title}`} />
               <Img src={e.cover.src} alt={e.cover.alt} fill sizes="(max-width: 768px) 100vw, 60vw" className="transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.06]" />
@@ -80,6 +84,7 @@ export function EventsGrid({ limit, initial = "all" }: { limit?: number; initial
           ))}
         </AnimatePresence>
       </motion.ul>
+        </>
       )}
       {(filter === "creative" || filter === "all") && (
         <div className={filter === "all" ? "mt-16" : ""}>
@@ -167,7 +172,7 @@ export function PortfolioGrid({
                     </p>
                     <h3 className="font-display text-[clamp(1.4rem,2.6vw,2.6rem)] font-semibold uppercase leading-[0.92]">{p.title}</h3>
                   </div>
-                  <span aria-hidden className="flex h-11 w-11 shrink-0 translate-y-3 items-center justify-center rounded-full bg-white text-black opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span aria-hidden className="flex h-11 w-11 shrink-0 translate-y-3 items-center justify-center rounded-full bg-white text-black max-lg:translate-y-0 max-lg:opacity-100 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                     ↗
                   </span>
                 </div>

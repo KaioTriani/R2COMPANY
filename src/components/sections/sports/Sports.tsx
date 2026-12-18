@@ -175,7 +175,7 @@ export function SportsServices() {
           {SPORTS_SERVICES.map((s, k) => (
             <Reveal key={s.title} delay={(k % 4) * 0.07} className={k === 0 ? "lg:col-span-2 lg:row-span-2" : ""}>
               <li className={`group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-bg p-6 ${k === 0 ? "min-h-[320px] lg:min-h-full" : "min-h-[240px]"}`}>
-                <div className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100">
+                <div className="absolute inset-0 opacity-100 transition-opacity duration-700 group-hover:opacity-100 lg:opacity-0">
                   <Img src={s.image.src} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="scale-110 transition-transform duration-[2s] group-hover:scale-100" />
                   <div className="absolute inset-0 bg-[#05070C]/70" />
                 </div>
@@ -184,7 +184,7 @@ export function SportsServices() {
                 </span>
                 <div className="relative mt-auto">
                   <h3 className={`font-display font-bold uppercase leading-tight ${k === 0 ? "text-3xl" : "text-xl"}`}>{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted group-hover:text-white/80">{s.text}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/80 lg:text-muted lg:group-hover:text-white/80">{s.text}</p>
                 </div>
                 <span aria-hidden className="absolute right-0 top-0 h-10 w-10 bg-accent [clip-path:polygon(100%_0,0_0,100%_100%)] transition-colors group-hover:bg-white" />
               </li>

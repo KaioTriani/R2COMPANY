@@ -212,7 +212,7 @@ export function WeedingGallery() {
         <div className="mb-12 flex justify-center">
           <FilterTabs label="Categorias de fotografia" options={CATS.map((c) => ({ id: c, label: c }))} value={cat} onChange={setCat} />
         </div>
-        <motion.div layout className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
+        <motion.div layout className="columns-2 gap-3 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5">
           <AnimatePresence mode="popLayout">
             {list.map((g, k) => (
               <motion.button
@@ -230,7 +230,7 @@ export function WeedingGallery() {
               >
                 <Img src={g.src} alt={g.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="transition-transform duration-[2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]" />
                 <span className="absolute inset-0 bg-[#061A4A]/0 transition-colors duration-700 group-hover:bg-[#061A4A]/30" />
-                <span className="absolute bottom-4 left-4 translate-y-2 font-display text-[10px] uppercase tracking-[0.25em] text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute bottom-4 left-4 translate-y-2 font-display text-[10px] uppercase tracking-[0.25em] text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 max-lg:translate-y-0 max-lg:opacity-100">
                   {g.category}
                 </span>
               </motion.button>

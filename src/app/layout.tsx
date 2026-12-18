@@ -6,7 +6,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { TransitionProvider } from "@/components/motion/Transition";
 import { Preloader } from "@/components/motion/Preloader";
 import { Cursor } from "@/components/motion/Cursor";
-import { Header, ScrollProgress, WhatsAppFab } from "@/components/layout/Header";
+import { Header, ScrollProgress, WhatsAppFab, MobileDock } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const tektur = Tektur({ subsets: ["latin"], variable: "--font-tektur", weight: ["400", "500", "600", "700", "800", "900"], display: "swap" });
@@ -80,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="conteudo">{children}</main>
           <Footer />
           <WhatsAppFab />
+          <MobileDock />
         </TransitionProvider>
         <Cursor />
         <div className="grain" aria-hidden />

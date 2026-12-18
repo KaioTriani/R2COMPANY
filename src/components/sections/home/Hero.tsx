@@ -118,14 +118,14 @@ export function HomeHero() {
         </motion.div>
 
         {loaded && (
-          <h1 id="hero-title" className="font-display text-[clamp(1.9rem,6.6vw,7.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.035em]">
+          <h1 id="hero-title" className="font-display text-[clamp(2.5rem,11.5vw,3.6rem)] md:text-[clamp(1.9rem,6.6vw,7.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.035em]">
             <MaskText text="Uma nova companhia." animateOnMount delay={0.55} className="block" />
             <MaskText text="Diferentes mercados." animateOnMount delay={0.7} className="block text-[#185CFF]" />
             <MaskText text="Uma só identidade." animateOnMount delay={0.85} className="block" />
           </h1>
         )}
         {!loaded && (
-          <h1 className="invisible font-display text-[clamp(1.9rem,6.6vw,7.4rem)] font-bold uppercase leading-[0.86]">
+          <h1 className="invisible font-display text-[clamp(2.5rem,11.5vw,3.6rem)] md:text-[clamp(1.9rem,6.6vw,7.4rem)] font-bold uppercase leading-[0.86]">
             Uma nova companhia. Diferentes mercados. Uma só identidade.
           </h1>
         )}

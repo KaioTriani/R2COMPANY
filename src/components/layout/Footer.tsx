@@ -11,7 +11,7 @@ export function Footer() {
   const brand = brandFromPath(pathname);
   const year = 2026;
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-bg pt-20 text-fg">
+    <footer className="relative overflow-hidden border-t border-line bg-bg pb-24 pt-20 text-fg lg:pb-0">
       <div className="container-r2">
         <div className="grid gap-14 pb-16 md:grid-cols-12">
           <div className="md:col-span-5">

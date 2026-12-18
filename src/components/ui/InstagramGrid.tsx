@@ -8,9 +8,13 @@ export function InstagramGrid({ dark = false, limit }: { dark?: boolean; limit?:
   const list = limit ? CREATIVE_INSTAGRAMS.slice(0, limit) : CREATIVE_INSTAGRAMS;
   const card = dark ? "border-white/10 bg-[#0B0F1A]" : "border-[#185CFF]/15 bg-white shadow-[0_24px_50px_-30px_rgba(24,92,255,.45)]";
   return (
-    <ul className={`grid gap-6 sm:grid-cols-2 ${list.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+    <>
+      <p aria-hidden className="mb-4 flex items-center gap-2 font-display text-[10px] uppercase tracking-[0.25em] text-muted sm:hidden">
+        Arraste para o lado <span className="inline-block animate-[nudge_1.6s_ease-in-out_infinite]">→</span>
+      </p>
+    <ul className={`swipe-row gap-4 sm:grid sm:grid-cols-2 sm:gap-6 ${list.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
       {list.map((c, k) => (
-        <Reveal key={c.handle} delay={(k % 4) * 0.06} className="h-full">
+        <Reveal key={c.handle} delay={(k % 4) * 0.06} className="swipe-item h-full sm:w-auto">
           <li className={`flex h-full flex-col overflow-hidden rounded-2xl border ${card}`}>
             <div className="relative h-[420px] overflow-hidden bg-white">
               <iframe
@@ -39,5 +43,6 @@ export function InstagramGrid({ dark = false, limit }: { dark?: boolean; limit?:
         </Reveal>
       ))}
     </ul>
+    </>
   );
 }
